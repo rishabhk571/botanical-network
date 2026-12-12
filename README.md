@@ -47,7 +47,8 @@ src-tauri/      the native shell (Rust, Tauri 2): two Rust files, icons, and
 places/         your place lists: delhi-all-places (the combined list that ships
                 with the app), delhi-heritage, delhi-picks and their sources;
                 samples/ has small demo files for trying the import
-tools/          data pipeline scripts and their reference inputs (see below)
+tools/          data pipeline scripts and their reference inputs (see below);
+                ig-worker/ is the Cloudflare Worker behind the Instagram inbox
 platforms/      packaging: package.mjs builds the share folders; windows/,
                 macos/ and web/ hold what ships with each (READ ME FIRST.txt,
                 the web launcher); macos/README.md is the Mac build guide and
@@ -147,6 +148,61 @@ Generate the file from a spreadsheet, with optional geocoding of names:
 python tools/make_places.py places.csv -o my-places.json --geocode
 ```
 
+## Instagram inbox
+
+Send a Reel, a post, a screenshot or a plain message from your own Instagram
+account to a second account set aside as the inbox (a Professional account), and
+its places arrive in the app by themselves. A free Cloudflare Worker
+(`tools/ig-worker/`, set up as its [README](tools/ig-worker/README.md) explains)
+receives the DM, has Gemini watch and listen to the Reel (Hinglish and English
+audio, on-screen text, signboards, metro station and gate signs, the caption,
+the post's location tag and its top comments), finds each place with Google
+Places (Nominatim as a fallback), pins it to the nearest station, and replies in
+the chat: *Added Kasa Foods at Nehru Enclave under food*. Instagram passes a
+shared Reel on as its link and caption only, so the Worker fetches the video
+itself through Apify's Instagram scraper (optional, about $0.003 a post on your
+Apify account; without it only the caption is read). You can also DM just a
+post's link.
+
+- **No exact address** (a street stall with no name): pinned to its area
+  instead, tagged *approximate*, and the reply says so: *Added Afghani food
+  stall at Lajpat Nagar (approximate: Amar Colony) under food*.
+- **No location at all** ("comment LOCATION and I'll DM you"): the inbox
+  replies *Where is "…"?* and keeps a draft. Answer in the same chat with the
+  place's name and area or a Google Maps link and the draft is completed; reply
+  *skip* to drop it.
+- **Reel sheets**: every shared post also leaves a Markdown sheet in the inbox
+  folder's `reels/` subfolder: the caption, what is said (Hindi with English in
+  brackets), what is shown with times (*0:33: signboard ...*), the top comments
+  and which places it gave. The import never reads that folder.
+- **Outside Delhi-NCR** (more than 150 km from Connaught Place): saved as a
+  Markdown travel note for Obsidian instead of a place.
+- **In the app**: Settings > *Instagram inbox* takes the Worker address and the
+  sync token. On launch, when the window gets focus and every 10 minutes, the
+  app collects what the Worker has ready, writes it as a file into the inbox
+  folder (next to your places file, `%APPDATA%\com.botanicalnetwork.app\inbox`
+  on Windows), then imports every file there it has not seen through the usual
+  import and its duplicate check, without the report dialog: a toast says
+  *Added 2 places from Instagram* (click it for the report when something was
+  skipped or adjusted). Imported files move to `inbox/done/`; files that cannot
+  be read at all go to `inbox/failed/`. The app never writes your places file
+  from outside: everything goes through the import.
+- **Two computers**: choose a synced folder (OneDrive, iCloud Drive, Dropbox)
+  as the inbox folder on both. Each computer remembers which files it has
+  imported, so the Windows and Mac apps both pick up every file, whichever of
+  them collected it from the Worker.
+- **Travel notes**: choose your Obsidian vault folder (or a folder inside it)
+  and the notes are written there as `YYYY-MM-DD Name.md`. Until a folder is
+  set, notes wait on the Worker.
+- **Browser version**: has no folders, so it imports what the Worker has ready
+  directly into the browser's storage and leaves travel notes and Reel sheets
+  on the Worker.
+
+The Worker stays inside free tiers: Gemini on a free AI Studio key (a lighter
+model takes over when the main one is busy or out of quota), at most 150
+Google Places searches a day with only the basic fields requested, and a
+Cloudflare Workflow per message so the webhook answers Meta at once.
+
 ## Using the app
 
 - **Journey**: click a station, pick *Start here*, click another, *End here*.
@@ -176,7 +232,8 @@ python tools/make_places.py places.csv -o my-places.json --geocode
   search box and the filter chips to narrow a long list.
 - **Keys**: `Tab` toggles the panel, `/` searches, `Esc` closes.
 - **Settings**: Lite mode disables blur and animation for very old machines;
-  Colour hints tint each line toward its official colour.
+  Colour hints tint each line toward its official colour; *Instagram inbox*
+  connects the app to the Worker (see above).
 
 ## Performance notes
 

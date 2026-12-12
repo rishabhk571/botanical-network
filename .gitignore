@@ -7,3 +7,7 @@ tools/layout/anchors.auto.json
 .claude/settings.local.json
 .DS_Store
 Thumbs.db
+tools/ig-worker/node_modules/
+tools/ig-worker/.wrangler/
+tools/ig-worker/.dev.vars*
+tools/ig-worker/.local-tokens.txt

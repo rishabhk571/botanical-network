@@ -103,6 +103,25 @@
             <option value="off">Hidden</option>
           </select>
         </label>
+        <details class="ig-inbox" id="igInbox">
+          <summary><span class="ig-dot" id="igDot"></span>Instagram inbox</summary>
+          <p class="hint">DM a Reel or post to your inbox account; its places appear here on their own. Setup: tools/ig-worker/README.md.</p>
+          <label class="field"><span>Worker address</span><input id="igUrl" type="url" placeholder="https://botanical-ig.…workers.dev" autocomplete="off" spellcheck="false"></label>
+          <label class="field"><span>Sync token</span><input id="igToken" type="password" autocomplete="off" spellcheck="false"></label>
+          <div class="field-row desktop-only">
+            <span>Inbox folder <small id="inboxDirText"></small></span>
+            <button type="button" class="btn tiny ghost" id="inboxDirReset" title="Back to the folder next to your places file">Default</button>
+            <button type="button" class="btn tiny ghost" id="inboxDirBtn">Change…</button>
+          </div>
+          <div class="field-row desktop-only">
+            <span>Obsidian folder <small id="notesDirText"></small></span>
+            <button type="button" class="btn tiny ghost" id="notesDirBtn">Choose…</button>
+          </div>
+          <div class="field-row">
+            <span><small id="igStatus">Not connected</small></span>
+            <button type="button" class="btn tiny" id="igCheck">Check now</button>
+          </div>
+        </details>
         <p class="hint" id="storageHint"></p>
       </section>
     </div>

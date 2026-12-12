@@ -1,8 +1,9 @@
 //! Native side of Botanical Network.
 //!
 //! Deliberately tiny: the whole app lives in the webview. Rust only does the
-//! things a webview cannot - read/write files the user picks and persist the
-//! app state in the per-user app-data folder.
+//! things a webview cannot - read/write files the user picks, persist the
+//! app state in the per-user app-data folder, and list / file away the
+//! Instagram inbox files the webview imports.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -54,6 +55,68 @@ fn save_state(app: tauri::AppHandle, contents: String) -> Result<(), String> {
     fs::rename(&tmp, &p).map_err(|e| e.to_string())
 }
 
+#[derive(serde::Serialize)]
+struct InboxFile {
+    name: String,
+    path: String,
+    done: bool,
+}
+
+#[derive(serde::Serialize)]
+struct Inbox {
+    dir: String,
+    files: Vec<InboxFile>,
+}
+
+/// The Instagram inbox: `inbox/` next to state.json, or a folder the user picked (e.g. a
+/// synced one shared by the Windows and Mac apps). Lists the `.json` files waiting in it and
+/// those already in `done/`; the webview decides which ones this device has not imported yet.
+/// Never touches state.json.
+#[tauri::command]
+fn inbox_list(app: tauri::AppHandle, dir: Option<String>) -> Result<Inbox, String> {
+    let root = match dir.filter(|d| !d.trim().is_empty()) {
+        Some(d) => PathBuf::from(d),
+        None => state_path(&app)?.with_file_name("inbox"),
+    };
+    fs::create_dir_all(root.join("done")).map_err(|e| format!("{}: {e}", root.display()))?;
+    let mut files = Vec::new();
+    for (sub, done) in [(root.clone(), false), (root.join("done"), true)] {
+        for entry in fs::read_dir(&sub).map_err(|e| e.to_string())?.flatten() {
+            let path = entry.path();
+            let is_json = path.extension().map_or(false, |x| x.eq_ignore_ascii_case("json"));
+            if is_json && path.is_file() {
+                files.push(InboxFile {
+                    name: entry.file_name().to_string_lossy().into_owned(),
+                    path: path.to_string_lossy().into_owned(),
+                    done,
+                });
+            }
+        }
+    }
+    files.sort_by(|a, b| a.name.cmp(&b.name));
+    Ok(Inbox { dir: root.to_string_lossy().into_owned(), files })
+}
+
+/// Move an imported inbox file into `done/` (or an unreadable one into `failed/`) beside it.
+#[tauri::command]
+fn inbox_move(path: String, to: String) -> Result<String, String> {
+    if to != "done" && to != "failed" {
+        return Err(format!("unknown inbox folder {to}"));
+    }
+    let src = PathBuf::from(&path);
+    let (Some(parent), Some(name)) = (src.parent(), src.file_name()) else {
+        return Err(format!("{path}: not a file path"));
+    };
+    let dest_dir = parent.join(&to);
+    fs::create_dir_all(&dest_dir).map_err(|e| e.to_string())?;
+    let dest = dest_dir.join(name);
+    if dest.exists() {
+        fs::remove_file(&dest).map_err(|e| e.to_string())?;
+    }
+    fs::rename(&src, &dest).map_err(|e| format!("{path}: {e}"))?;
+    Ok(dest.to_string_lossy().into_owned())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -63,7 +126,9 @@ pub fn run() {
             write_text_file,
             state_file_path,
             load_state,
-            save_state
+            save_state,
+            inbox_list,
+            inbox_move
         ])
         .run(tauri::generate_context!())
         .expect("error while running Botanical Network");

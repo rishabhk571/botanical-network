@@ -484,6 +484,24 @@ svg#map { width: 100%; height: 100%; display: block; touch-action: none; user-se
   animation: pop .2s ease;
 }
 #toast[hidden] { display: none; }
+#toast.clickable { cursor: pointer; }
+
+/* ---------- instagram inbox (settings) ---------- */
+.ig-inbox { margin-top: 6px; border-top: 1px solid var(--sage-3); padding-top: 4px; }
+.ig-inbox summary { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; list-style: none; }
+.ig-inbox summary::-webkit-details-marker { display: none; }
+.ig-inbox summary::after { content: '›'; margin-left: auto; color: var(--muted); transition: transform .2s ease; }
+.ig-inbox[open] summary::after { transform: rotate(90deg); }
+.ig-inbox [hidden] { display: none !important; }
+.ig-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage-3); flex: 0 0 auto; }
+.ig-dot.on { background: var(--sage-2); }
+.ig-dot.err { background: var(--terracotta); }
+.ig-inbox .field { display: flex; flex-direction: column; gap: 3px; padding: 4px 0; font-size: 12.5px; color: var(--muted); }
+.ig-inbox .field input { border: 1px solid var(--sage-3); border-radius: 12px; padding: 5px 9px; background: rgba(255, 255, 255, .5); color: var(--ink); outline: none; font-size: 12.5px; }
+.ig-inbox .field input:focus { border-color: var(--sage-2); }
+.ig-inbox .field-row { display: flex; align-items: center; gap: 6px; padding: 4px 0; font-size: 12.5px; }
+.ig-inbox .field-row > span { flex: 1; min-width: 0; }
+.ig-inbox .field-row small { display: block; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- time capsule (pill modal) ---------- */
 #modal { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: rgba(59, 70, 64, .16); }

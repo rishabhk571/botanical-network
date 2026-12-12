@@ -96,3 +96,8 @@ events. Every item still needs a check on a real Mac.
   WebView2. Re-check that zoom and drag stay smooth under WebKit, with and
   without Lite mode.
 - [ ] **Icon.** Check the icon in the Dock, Finder and the DMG window.
+- [ ] **Instagram inbox.** Check that the default folder
+  `~/Library/Application Support/com.botanicalnetwork.desktop/inbox` is created
+  at launch, that the pull from the Worker works from the `tauri://localhost`
+  origin (the Worker answers CORS with `*`), that *Change…* accepts an iCloud
+  Drive folder, and that coming back to the window (focus) triggers a check.

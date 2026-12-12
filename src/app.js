@@ -232,7 +232,8 @@ const state = {
   places: {},                      // id -> place
   route: { from: null, to: null, stops: [], pick: 'fast' },
   journeys: [],                    // saved commutes: {id, name, from, to, stops, pick}
-  settings: { lite: false, hints: false, regional: false, labels: 'auto', mapStyle: LAYOUT ? 'schematic' : 'geo', cat: 'all' },
+  settings: { lite: false, hints: false, regional: false, labels: 'auto', mapStyle: LAYOUT ? 'schematic' : 'geo', cat: 'all',
+    igUrl: '', igToken: '', inboxDir: '', notesDir: '', inboxSeen: [] },   // Instagram inbox (see the section of that name)
 };
 let routeOptions = [];             // ranked alternatives for the current from/to
 let routeResult = null;            // the selected option: { steps, minutes, km, changes, stations:Set, segments }
@@ -1267,12 +1268,15 @@ function validatePlace(raw) {
 const newReport = label => ({ label, fatal: null, note: null, total: 0, imported: [], existing: [], skipped: [] });
 const placeKey = p => `${slug(p.name)}|${p.station}`;
 const stationName = sid => (stationById.get(sid) || {}).name || String(sid);
-function importText(text, label) {
+// Returns the report. With { silent: true } (the Instagram inbox) the dialog is not shown;
+// the caller summarises the report in a toast instead.
+function importText(text, label, opts = {}) {
   const report = newReport(label);
+  const done = () => { if (!opts.silent) showImportReport(report); return report; };
   let parsed;
-  try { parsed = parsePlaces(text); } catch (e) { report.fatal = e.message; showImportReport(report); return; }
+  try { parsed = parsePlaces(text); } catch (e) { report.fatal = e.message; return done(); }
   report.note = parsed.note; report.total = parsed.rows.length;
-  if (!parsed.rows.length) { report.fatal = parsed.kind === 'csv' ? 'The CSV has a header row but no places under it.' : 'The places list is empty.'; showImportReport(report); return; }
+  if (!parsed.rows.length) { report.fatal = parsed.kind === 'csv' ? 'The CSV has a header row but no places under it.' : 'The places list is empty.'; return done(); }
   const byKey = new Map();               // name|station -> id, so a place saved under another id still counts as existing
   for (const p of Object.values(state.places)) byKey.set(placeKey(p), p.id);
   const fromFile = new Map();            // id -> row label, for places this import has already added
@@ -1301,7 +1305,7 @@ function importText(text, label) {
     report.imported.push({ row, name: p.name, station: stationName(p.station), gate: p.gate, notes });
   });
   if (report.imported.length) { renderPlaces(); applyRoute(); persist(); }
-  showImportReport(report);
+  return done();
 }
 async function importPath(path) {
   const label = path.split(/[\\/]/).pop();
@@ -1406,9 +1410,145 @@ document.addEventListener('drop', e => {
   for (const file of e.dataTransfer.files) file.text().then(t => importText(t, file.name));
 });
 
+// ---------------------------------------------------------------- instagram inbox
+// Reels and posts DM'd to the Instagram inbox account are turned into places by the Worker in
+// tools/ig-worker. On launch, on focus and every 10 minutes the app (1) pulls what the Worker
+// has ready and writes it as a file into the inbox folder, acking only once it is written, then
+// (2) imports every inbox file this device has not seen through importText's usual validation
+// and duplicate check, silently, and moves it to done/ (unreadable ones to failed/). The seen
+// list lives in this device's state, so a synced inbox folder feeds the Windows and Mac apps
+// alike. Places outside Delhi-NCR come as Markdown notes for an Obsidian folder, and every shared
+// post brings a Reel sheet (its transcript and what it shows) that goes into the inbox folder's
+// reels/ subfolder, which the importer never reads. Browser mode has no folders: it imports the
+// pull directly and leaves the notes and sheets on the Worker.
+const IG_GAP_MS = 60e3;
+let igBusy = false, igLast = 0, igLastResult = null;
+const igBase = () => String(state.settings.igUrl || '').trim().replace(/\/+$/, '');
+const joinPath = (dir, name) => dir.replace(/[\\/]+$/, '') + (dir.includes('\\') ? '\\' : '/') + name;
+function mergeReport(into, r) {
+  into.total += r.total; into.imported.push(...r.imported); into.existing.push(...r.existing); into.skipped.push(...r.skipped);
+  if (r.fatal) into.skipped.push({ row: r.label, msg: r.fatal });
+}
+async function pullInstagram(t) {
+  const base = igBase(), token = String(state.settings.igToken || '').trim();
+  if (!base || !token) return;
+  const headers = { Authorization: 'Bearer ' + token };
+  const res = await fetch(base + '/queue', { headers, cache: 'no-store' });
+  if (!res.ok) throw new Error(res.status === 401 ? 'the sync token was refused' : `the Worker answered ${res.status}`);
+  const items = ((await res.json()).items || []).filter(i => i && i.id);
+  const places = items.filter(i => i.kind === 'place' && i.place), notes = items.filter(i => i.kind === 'note' && i.note && i.note.filename);
+  const sheets = items.filter(i => i.kind === 'sheet' && i.sheet && i.sheet.filename);
+  const saved = [];
+  let box = null;
+  if (TAURI && (places.length || sheets.length)) box = await TAURI.core.invoke('inbox_list', { dir: state.settings.inboxDir || null });
+  if (places.length) {
+    const doc = { format: 'botanical-network/1', generated: new Date().toISOString(), from: 'instagram', places: places.map(i => i.place) };
+    if (TAURI) {
+      const name = `instagram-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+      await TAURI.core.invoke('write_text_file', { path: joinPath(box.dir, name), contents: JSON.stringify(doc, null, 2) });
+    } else mergeReport(t.report, importText(JSON.stringify(doc), 'Instagram', { silent: true }));
+    saved.push(...places.map(i => i.id));
+  }
+  if (notes.length && TAURI && state.settings.notesDir) {
+    for (const i of notes) {
+      await TAURI.core.invoke('write_text_file', { path: joinPath(state.settings.notesDir, i.note.filename), contents: i.note.markdown });
+      saved.push(i.id); t.notes++;
+    }
+  } else t.notesWaiting = notes.length;
+  if (sheets.length && box) {
+    for (const i of sheets) {
+      await TAURI.core.invoke('write_text_file', { path: joinPath(joinPath(box.dir, 'reels'), i.sheet.filename), contents: i.sheet.markdown });
+      saved.push(i.id); t.sheets++;
+    }
+  }
+  // A failed ack only means the same items come again next time; the import skips them as existing.
+  if (saved.length) await fetch(base + '/queue/ack', { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: saved }) }).catch(() => {});
+}
+async function importInbox(t) {
+  const s = state.settings;
+  const box = await TAURI.core.invoke('inbox_list', { dir: s.inboxDir || null });
+  t.dir = box.dir;
+  const seen = new Set(s.inboxSeen || []), before = seen.size;
+  for (const f of box.files) {
+    if (seen.has(f.name)) { if (!f.done) await TAURI.core.invoke('inbox_move', { path: f.path, to: 'done' }).catch(() => {}); continue; }
+    let text;
+    try { text = await TAURI.core.invoke('read_text_file', { path: f.path }); } catch { continue; }   // still syncing: next time
+    const r = importText(text, f.name, { silent: true });
+    mergeReport(t.report, r);
+    seen.add(f.name);
+    if (!f.done) await TAURI.core.invoke('inbox_move', { path: f.path, to: r.fatal ? 'failed' : 'done' }).catch(e => console.warn('inbox move failed', e));
+  }
+  const present = new Set(box.files.map(f => f.name));
+  const kept = [...seen].filter(n => present.has(n)).slice(-5000);
+  if (seen.size !== before || kept.length !== (s.inboxSeen || []).length) { s.inboxSeen = kept; persist(); }
+}
+async function checkInbox(force = false) {
+  if (igBusy || (!force && Date.now() - igLast < IG_GAP_MS)) return;
+  if (!TAURI && !igBase()) return;
+  igBusy = true; igLast = Date.now();
+  const t = { report: newReport('Instagram'), notes: 0, notesWaiting: 0, sheets: 0, error: null, dir: null };
+  try {
+    try { await pullInstagram(t); } catch (e) { t.error = `Instagram inbox: ${e.message || e}`; }
+    if (TAURI) await importInbox(t);
+  } catch (e) { t.error = t.error || `Inbox folder: ${e}`; console.warn('inbox check failed', e); }
+  finally { igBusy = false; }
+  t.when = new Date();
+  igLastResult = t;
+  renderIgStatus();
+  const r = t.report, n = r.imported.length, bits = [];
+  if (n) bits.push(`Added ${n} place${n === 1 ? '' : 's'} from Instagram`);
+  if (t.notes) bits.push(`${t.notes} travel note${t.notes === 1 ? '' : 's'} saved to Obsidian`);
+  if (r.skipped.length) bits.push(`${r.skipped.length} skipped`);
+  if (!bits.length) return;
+  const detail = r.skipped.length > 0 || r.imported.some(it => it.notes.length);
+  toast(bits.join(' · ') + (detail ? ' · click for details' : ''), detail ? () => showImportReport(r) : null);
+}
+function renderIgStatus() {
+  const s = state.settings, t = igLastResult, dot = $('#igDot'), line = $('#igStatus');
+  const connected = !!(igBase() && s.igToken);
+  dot.className = 'ig-dot' + (t && t.error ? ' err' : connected ? ' on' : '');
+  if (t && t.error) { line.textContent = t.error; return; }
+  const parts = [connected ? 'Connected' : (TAURI ? 'Worker not set: reading the inbox folder only' : 'Not connected')];
+  if (t) parts.push(`checked ${fmtTime(t.when.getHours() * 60 + t.when.getMinutes())}`);
+  if (t && t.report.imported.length) parts.push(`${t.report.imported.length} added`);
+  if (t && t.notesWaiting) parts.push(`${t.notesWaiting} travel note${t.notesWaiting === 1 ? '' : 's'} waiting${TAURI ? ' for an Obsidian folder' : ' for the desktop app'}`);
+  line.textContent = parts.join(' · ');
+}
+function renderIgSettings() {
+  const s = state.settings;
+  $('#igUrl').value = s.igUrl || ''; $('#igToken').value = s.igToken || '';
+  $$('#igInbox .desktop-only').forEach(x => { x.hidden = !TAURI; });
+  $('#inboxDirText').textContent = s.inboxDir || 'next to your places file';
+  $('#inboxDirReset').hidden = !s.inboxDir;
+  $('#notesDirText').textContent = s.notesDir || 'not set: travel notes wait on the Worker';
+  renderIgStatus();
+}
+const igField = key => e => { state.settings[key] = e.target.value.trim(); persist(); renderIgStatus(); checkInbox(true); };
+$('#igUrl').addEventListener('change', igField('igUrl'));
+$('#igToken').addEventListener('change', igField('igToken'));
+async function pickFolder(key, title) {
+  if (!TAURI) return;
+  const d = await TAURI.dialog.open({ directory: true, multiple: false, title });
+  if (!d) return;
+  state.settings[key] = Array.isArray(d) ? d[0] : d; persist(); renderIgSettings(); checkInbox(true);
+}
+$('#inboxDirBtn').onclick = () => pickFolder('inboxDir', 'Instagram inbox folder (pick a synced folder to share it between computers)');
+$('#notesDirBtn').onclick = () => pickFolder('notesDir', 'Obsidian folder for travel notes');
+$('#inboxDirReset').onclick = () => { state.settings.inboxDir = ''; persist(); renderIgSettings(); checkInbox(true); };
+$('#igCheck').onclick = () => checkInbox(true);
+window.addEventListener('focus', () => checkInbox());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkInbox(); });
+setInterval(() => { if (!document.hidden) checkInbox(); }, 10 * 60e3);
+
 // ---------------------------------------------------------------- toast, settings, sidebar, keys
 let toastT;
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3200); }
+// An onClick makes the toast clickable (and keeps it up a little longer), e.g. to open a report.
+function toast(msg, onClick = null) {
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  t.classList.toggle('clickable', !!onClick);
+  t.onclick = onClick ? () => { t.hidden = true; onClick(); } : null;
+  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, onClick ? 7000 : 3200);
+}
 
 function applySettings() {
   const s = state.settings;
@@ -1451,7 +1591,9 @@ document.addEventListener('keydown', e => {
   computeRoute();
   if (TAURI) { try { $('#storageHint').textContent = 'Your places are stored in ' + await TAURI.core.invoke('state_file_path'); } catch { /* ignore */ } }
   else $('#storageHint').textContent = 'Browser mode: places are stored in this browser only.';
-  if (!TAURI) window.__bn = { view, baked, zoomAnim, zoomStep, shortest, summarise, planSteps, adj, stationById, lineById, state, NET, validatePlace, inferCategory, nearestStation, haversineKm, resolveStation, importText, get routeOptions() { return routeOptions; }, get moving() { return moving; } };   // browser-mode testing hook
+  renderIgSettings();
+  checkInbox(true);
+  if (!TAURI || TAURI.__test) window.__bn = { view, baked, zoomAnim, zoomStep, shortest, summarise, planSteps, adj, stationById, lineById, state, NET, validatePlace, inferCategory, nearestStation, haversineKm, resolveStation, importText, checkInbox, get routeOptions() { return routeOptions; }, get moving() { return moving; } };   // browser-mode testing hook
 })();
 
 })();
