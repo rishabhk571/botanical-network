@@ -38,8 +38,9 @@ them.
 ## First steps
 
 Drop `delhi-all-places.json` onto the map (or press *Import places…*) to start
-with a ready-made list; it is on the Releases page and in the `places` folder.
-A checklist shows what came in.
+with a ready-made list: 86 places around 45 stations, mostly forts, tombs and
+stepwells, with parks, temples, food spots and markets. It is on the Releases
+page and in the `places` folder. A checklist shows what came in.
 
 Hover a station to see what is saved there. Click a station and choose *Start
 here*, then another and choose *End here*. The app offers up to three routes
@@ -249,7 +250,7 @@ building anything, open `src/index.html` in Edge or Chrome.
 ```
 src/          the app itself: index.html, style.css, app.js
 src-tauri/    the desktop shell for Windows and Mac
-places/       ready-made place lists and small samples
+places/       the ready-made list of 86 Delhi places, and a small sample
 tools/        scripts that build the metro map from OpenStreetMap
   data/       their inputs: lines, stations, exits, interchanges
   layout/     hand-placed positions for the schematic map

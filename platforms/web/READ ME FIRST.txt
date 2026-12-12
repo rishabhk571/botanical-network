@@ -12,8 +12,8 @@ WHAT IS IN THIS FOLDER
   places/delhi-all-places.json            every place from the sender's own map,
                                           with exit gates and categories. Drop
                                           this one file onto the map first.
-  places/                                 the smaller lists it was built from,
-                                          plus a tiny sample file.
+  places/sample-places.json               a tiny example of the file format,
+                                          for making your own lists.
 
 START
 
@@ -28,8 +28,7 @@ START
 FIRST RUN
 
   - Drop places/delhi-all-places.json onto the map, or press "Import places..."
-    and pick it. A checklist shows what came in. (Importing the smaller lists
-    afterwards just reports those places as "already exists".)
+    and pick it. A checklist shows what came in.
   - Hover a station to see the places saved there; click "Start here" on one
     station and "End here" on another to plan a journey.
   - Press the "i" button next to Import to copy a prompt you can paste into
