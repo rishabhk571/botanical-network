@@ -1,12 +1,12 @@
-Botanical Network 0.1.0  -  Delhi Metro map with your saved places
+Botanical Network 0.2.0  -  Delhi Metro map with your saved places
 ====================================================================
 
 WHAT IS IN THIS FOLDER
 
-  Botanical Network_0.1.0_x64-setup.exe   installer (recommended): installs for
+  Botanical Network_0.2.0_x64-setup.exe   installer (recommended): installs for
                                           your user only, adds a Start-menu entry
                                           and an uninstaller. About 1 MB.
-  Botanical Network 0.1.0 portable.exe    the same app as a single file: run it
+  Botanical Network 0.2.0 portable.exe    the same app as a single file: run it
                                           from anywhere, nothing to install.
   places\delhi-all-places.json            every place from the sender's own map,
                                           with exit gates and categories. Drop

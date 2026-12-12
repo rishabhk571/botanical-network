@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="t d">
+  <title id="t">From an Instagram Reel to a pin on the metro map</title>
+  <desc id="d">A Reel is shared to the inbox account, the inbox replies with the place it found, and the place appears on the map at its station and exit gate.</desc>
+  <style>
+    .t{font-family:Nunito,"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;fill:#3B4640}
+    .cap{font-size:18px;font-weight:700}
+    .sub{font-size:14.5px;fill:#5A6660}
+    .ink{fill:none;stroke:#3B4640;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .ring{opacity:.35}
+    @media (prefers-reduced-motion:no-preference){
+      .ring{animation:ring 2.6s cubic-bezier(.16,1,.3,1) infinite;transform-box:fill-box;transform-origin:center}
+      @keyframes ring{0%{transform:scale(.55);opacity:.6}100%{transform:scale(2);opacity:0}}
+    }
+  </style>
+  <defs>
+    <marker id="arw" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 2 L8 6 L2 10" fill="none" stroke="#7E9B8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="lift" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#3B4640" flood-opacity=".12"/>
+    </filter>
+  </defs>
+  <rect width="960" height="390" rx="20" fill="#F4F1EA"/>
+
+  <!-- 1. the Reel on a phone -->
+  <rect x="120" y="44" width="120" height="236" rx="20" style="fill:#FFFDF8" class="ink"/>
+  <path d="M166 58 H194" class="ink"/>
+  <rect x="132" y="72" width="96" height="156" rx="10" fill="#ECE7DC"/>
+  <path d="M140 102 L151 88 H209 L220 102" fill="none" stroke="#C87A65" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M141 102 q6.5 9 13 0 q6.5 9 13 0 q6.5 9 13 0 q6.5 9 13 0 q6.5 9 13 0 q6.5 9 13 0" fill="none" stroke="#C87A65" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M157 140 A23 17 0 0 0 203 140 Z" style="fill:#FFFDF8" class="ink"/>
+  <path d="M171 130 c-4 -4 4 -8 0 -12 M180 130 c-4 -4 4 -8 0 -12 M189 130 c-4 -4 4 -8 0 -12" class="ink" stroke="#7A857E"/>
+  <path d="M146 166 H214" class="ink"/>
+  <circle cx="180" cy="200" r="13" fill="#FFFDF8" opacity=".9"/>
+  <path d="M176 193.5 L187 200 L176 206.5 Z" fill="#3B4640"/>
+  <path d="M146 253 l-6.4-6.1 a3.8 3.8 0 0 1 6.4-4.7 a3.8 3.8 0 0 1 6.4 4.7 z" class="ink"/>
+  <path d="M166 253.5 a6.5 6.5 0 1 1 5-2.4 l1.6 3.4 z" class="ink"/>
+  <path d="M182 241 L198 247.5 L182 254 L184.8 247.5 Z M184.8 247.5 H192" fill="none" stroke="#C87A65" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166 268 H194" class="ink"/>
+
+  <path d="M254 126 C 300 82, 420 74, 482 92" fill="none" stroke="#7E9B8C" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 8" marker-end="url(#arw)"/>
+
+  <!-- 2. the reply in the chat -->
+  <g filter="url(#lift)">
+    <rect x="496" y="62" width="104" height="84" rx="16" fill="#ECE7DC"/>
+    <rect x="364" y="170" width="236" height="84" rx="18" fill="#DDE6E0"/>
+  </g>
+  <path d="M519 86 H577 M519 98 H566" stroke="#C9C1B0" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="548" cy="122" r="11" fill="#FFFDF8"/>
+  <path d="M545 116.5 L554 122 L545 127.5 Z" fill="#3B4640"/>
+  <path d="M376 248 l-10 14 l20 -9" fill="#DDE6E0"/>
+  <text class="t" x="384" y="198" font-size="15.5">Added <tspan font-weight="700">Kasa Foods</tspan> at</text>
+  <text class="t" x="384" y="219" font-size="15.5">Nehru Enclave (gate 4)</text>
+  <text class="t" x="384" y="240" font-size="15.5">under food</text>
+
+  <path d="M614 206 C 642 228, 668 228, 694 208" fill="none" stroke="#7E9B8C" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 8" marker-end="url(#arw)"/>
+
+  <!-- 3. the pin on the map -->
+  <path d="M800 64 V 256" fill="none" stroke="#E4B3A3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M694 120 H760 Q772 120 780.5 128.5 L839.5 187.5 Q848 196 860 196 H918" fill="none" stroke="#9CB4A6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="724" cy="120" r="6" style="fill:#FFFDF8" class="ink"/>
+  <circle cx="800" cy="92" r="6" style="fill:#FFFDF8" class="ink"/>
+  <circle cx="800" cy="226" r="6" style="fill:#FFFDF8" class="ink"/>
+  <circle cx="800" cy="148" r="9" fill="#FFFDF8" stroke="#3B4640" stroke-width="2.4"/>
+  <circle class="ring" cx="880" cy="196" r="12" fill="none" stroke="#C87A65" stroke-width="2.5"/>
+  <circle cx="880" cy="196" r="6" style="fill:#FFFDF8" class="ink"/>
+  <path d="M880 186 c-9 -11 -14 -18 -14 -25 a14 14 0 0 1 28 0 c0 7 -5 14 -14 25 z" fill="#C87A65"/>
+  <circle cx="880" cy="161" r="5" fill="#F4F1EA"/>
+  <text class="t" x="880" y="224" font-size="14" font-weight="700" text-anchor="middle">Nehru Enclave</text>
+  <rect x="853" y="233" width="54" height="22" rx="11" fill="none" stroke="#C87A65" stroke-width="1.8"/>
+  <text class="t" x="880" y="248.5" font-size="12.5" text-anchor="middle">gate 4</text>
+
+  <text class="t cap" x="180" y="332" text-anchor="middle">Share a Reel</text>
+  <text class="t sub" x="180" y="355" text-anchor="middle">to your inbox account</text>
+  <text class="t cap" x="482" y="332" text-anchor="middle">The inbox replies</text>
+  <text class="t sub" x="482" y="355" text-anchor="middle">with the place it found</text>
+  <text class="t cap" x="806" y="332" text-anchor="middle">It's on your map</text>
+  <text class="t sub" x="806" y="355" text-anchor="middle">at its station and exit</text>
+</svg>

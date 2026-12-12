@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="t d">
+  <title id="t">Each place gets the station exit nearest to it</title>
+  <desc id="d">A station with four numbered exits. A saved place lies to the south-east, and the walk to gate 3, the nearest exit, is highlighted.</desc>
+  <style>
+    .t{font-family:Nunito,"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;fill:#3B4640}
+    .cap{font-size:18px;font-weight:700}
+    .sub{font-size:14.5px;fill:#5A6660}
+    .ink{fill:none;stroke:#3B4640;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .num{font-size:13.5px;font-weight:700;text-anchor:middle}
+    .walk{stroke-dashoffset:0}
+    @media (prefers-reduced-motion:no-preference){
+      .walk{animation:walk 1.6s linear infinite}
+      @keyframes walk{to{stroke-dashoffset:-18}}
+    }
+  </style>
+  <rect width="960" height="360" rx="20" fill="#F4F1EA"/>
+
+  <path d="M120 54 H860 M250 28 V292 M612 28 V292" fill="none" stroke="#E6E0D2" stroke-width="10" stroke-linecap="round"/>
+  <path d="M150 165 H860" fill="none" stroke="#9CB4A6" stroke-width="7" stroke-linecap="round"/>
+
+  <path d="M716 238 C 680 190, 600 120, 524 98" fill="none" stroke="#D6CFBF" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+
+  <rect x="330" y="125" width="200" height="80" rx="40" style="fill:#FFFDF8" class="ink"/>
+  <text class="t" x="430" y="171" font-size="16.5" font-weight="700" text-anchor="middle">Hauz Khas</text>
+  <path d="M350 106 V125 M510 106 V125 M350 205 V224 M510 205 V224" class="ink"/>
+
+  <circle cx="350" cy="92" r="14" fill="#FFFDF8" stroke="#7A857E" stroke-width="2"/>
+  <text class="t num" x="350" y="97">1</text>
+  <circle cx="510" cy="92" r="14" fill="#FFFDF8" stroke="#7A857E" stroke-width="2"/>
+  <text class="t num" x="510" y="97">2</text>
+  <circle cx="350" cy="238" r="14" fill="#FFFDF8" stroke="#7A857E" stroke-width="2"/>
+  <text class="t num" x="350" y="243">4</text>
+
+  <path class="walk" d="M708 258 C 650 268, 572 262, 526 244" fill="none" stroke="#C87A65" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+  <circle cx="510" cy="238" r="16" fill="#F6E1D9" stroke="#C87A65" stroke-width="2.5"/>
+  <text class="t num" x="510" y="243">3</text>
+
+  <path d="M720 262 c-9 -11 -14 -18 -14 -25 a14 14 0 0 1 28 0 c0 7 -5 14 -14 25 z" fill="#C87A65"/>
+  <circle cx="720" cy="237" r="5" fill="#F4F1EA"/>
+  <text class="t" x="744" y="243" font-size="15.5" font-weight="700">Your place</text>
+  <text class="t sub" x="620" y="285" text-anchor="middle">nearest exit</text>
+
+  <text class="t cap" x="480" y="322" text-anchor="middle">Each place gets its exit</text>
+  <text class="t sub" x="480" y="344" text-anchor="middle">the gate nearest to it, filled in when you import</text>
+</svg>

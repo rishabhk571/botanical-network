@@ -1431,7 +1431,7 @@ document.addEventListener('drop', e => {
 
 // ---------------------------------------------------------------- instagram inbox
 // Reels and posts DM'd to the Instagram inbox account are turned into places by the Worker in
-// tools/ig-worker. On launch, on focus and every 10 minutes the app (1) pulls what the Worker
+// tools/instagram. On each check (see the live line below for when) the app (1) pulls what the Worker
 // has ready and writes it as a file into the inbox folder, acking only once it is written, then
 // (2) imports every inbox file this device has not seen through importText's usual validation
 // and duplicate check, silently, and moves it to done/ (unreadable ones to failed/). The seen

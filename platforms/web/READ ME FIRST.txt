@@ -1,4 +1,4 @@
-Botanical Network 0.1.0 (browser version)  -  Delhi Metro map with your saved places
+Botanical Network 0.2.0 (browser version)  -  Delhi Metro map with your saved places
 =====================================================================================
 
 This is the full app running as a web page, so it works on a Mac (or any

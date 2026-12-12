@@ -1,280 +1,264 @@
 # Botanical Network
 
-A tiny Windows app that plots the places you save on Instagram next to their
-nearest Delhi Metro station, plans journeys across the DMRC network, and lets
-you schedule when you'll visit. Parchment, sage and terracotta; one SVG layer;
-no framework; built with Tauri 2 on WebView2 so it stays light on old PCs.
-A macOS version is being set up from the same code: see
-[platforms/macos/README.md](platforms/macos/README.md).
+A small app that puts the places you want to visit on the Delhi Metro map. Each
+place sits at its nearest station, with the exit gate to use. You can plan a
+journey across the network, see which saved places lie along it, and pick a day
+to go. Share a Reel to your own Instagram inbox and the place appears on the map
+by itself.
 
-Network data: every operational line on DMRC's official *Metro Network in
-Delhi-NCR* map (as on August 2026), including the 2026 Pink ring and the
-Magenta Majlis Park - Deepali Chowk section, plus Noida Aqua Line, Rapid Metro
-Gurugram and (toggle) Namo Bharat / Meerut Metro.
+![A Reel shared on Instagram becomes a pin at its metro station](docs/images/instagram-inbox.svg)
 
-## Run it
+It runs on Windows, on a Mac, or in any web browser. The map covers every line
+on DMRC's official network map (August 2026), including the Pink Line ring,
+Noida's Aqua Line and Rapid Metro Gurugram, with Namo Bharat and the Meerut
+Metro as an optional layer.
 
-```
-npm install          # once: installs the Tauri CLI
-npm run dev          # opens the app window
-npm run build        # release build: src-tauri/target/release/bundle/nsis/*.exe
-npm run build:portable   # release .exe only, no installer
-npm run package      # after a build: share-ready folder and zip in dist/windows/
-npm run package:web  # browser version for Mac or any computer, no build: dist/web/
-```
+## Get the app
 
-The Mac app is built on GitHub's Macs (`.github/workflows/build-macos.yml`)
-whenever the app changes on `main`; `npm run fetch:mac` downloads the result
-into `dist/macos/`. On a Mac you can also run `npm run build:mac` then
-`npm run package` (see [platforms/macos/README.md](platforms/macos/README.md)).
+Download the latest version from the [Releases](../../releases) page.
 
-Requirements: Node LTS, Rust (MSVC toolchain), Visual Studio Build Tools with the
-C++ workload, WebView2 runtime (ships with Windows 11).
+**Windows 10 or 11:** run `Botanical Network_0.2.0_x64-setup.exe`. The app is
+not signed, so Windows may say *Windows protected your PC*: click *More info*,
+then *Run anyway*. This happens once. If you would rather not install anything,
+the portable `.exe` runs as it is.
 
-The frontend is plain HTML/CSS/JS in `src/`, so you can also open
-`src/index.html` in Edge for a browser-mode preview (state then lives in
-localStorage instead of `%APPDATA%\com.botanicalnetwork.app\state.json`).
+**Mac (macOS 11 or later):** open the `.dmg` and drag the app into
+Applications. The first launch is blocked because Apple has not checked the
+app: click *Done*, open *System Settings > Privacy & Security*, scroll down and
+click *Open Anyway*. On macOS 14 or earlier you can Control-click the app and
+choose *Open* instead.
 
-## Project layout
+**Any other computer:** unzip the browser version and double-click
+`Open Botanical Network.html`. Your places are then kept in that browser, so use
+*Export…* now and then to keep a copy.
 
-```
-src/            the app: index.html, style.css, app.js; data/ holds the generated
-                network and schematic layout (shared by Windows and macOS)
-src-tauri/      the native shell (Rust, Tauri 2): two Rust files, icons, and
-                tauri.conf.json with per-OS overrides in tauri.windows.conf.json
-                and tauri.macos.conf.json; target/ is the build cache (safe to
-                delete, rebuilds take longer)
-places/         your place lists: delhi-all-places (the combined list that ships
-                with the app), delhi-heritage, delhi-picks and their sources;
-                samples/ has small demo files for trying the import
-tools/          data pipeline scripts and their reference inputs (see below);
-                ig-worker/ is the Cloudflare Worker behind the Instagram inbox
-platforms/      packaging: package.mjs builds the share folders; windows/,
-                macos/ and web/ hold what ships with each (READ ME FIRST.txt,
-                the web launcher); macos/README.md is the Mac build guide and
-                porting checklist
-.github/        the GitHub Actions workflow that builds the Mac app
-dist/           output of `npm run package` and `fetch:mac`: windows/, macos/
-                and web/ share folders
-```
+Your saved places stay on your computer. Reinstalling or updating the app keeps
+them.
 
-## Sharing the app
+## First steps
 
-`npm run build` leaves the installer in `src-tauri/target/release/bundle/nsis/`
-and the bare exe in `src-tauri/target/release/`. `npm run package` then
-collects both into `dist/windows/`, with `platforms/windows/READ ME FIRST.txt`,
-every place list, and a zip of the lot. Send either one:
+Drop `places/delhi-all-places.json` onto the map (or press *Import places…*)
+to start with a ready-made list. A checklist shows what came in.
 
-- the **installer** (about 1 MB) installs per user, adds a Start-menu entry
-  and an uninstaller;
-- the **portable exe** (about 3 MB) runs from anywhere with nothing to install.
+Hover a station to see what is saved there. Click a station and choose *Start
+here*, then another and choose *End here*. The app offers up to three routes
+(fastest, fewest changes, shortest), and saved places along the way pulse. Click
+a place to pick a day and time to visit, or mark it *Next up* or *Visited*.
 
-For a Mac, run `npm run fetch:mac` and send
-`dist/macos/Botanical Network 0.1.0 macOS (share).zip`: the `.dmg`, its
-`READ ME FIRST.txt` and the place lists. For any other computer, send the
-**browser version** instead: `npm run package:web` puts `src/` as-is into
-`dist/web/app/`, next to an `Open Botanical Network.html` launcher, the place
-lists and `platforms/web/READ ME FIRST.txt`, and zips it (about 300 KB). The
-recipient unzips it and double-clicks the launcher; places then live in that
-browser's localStorage, so the readme tells them to *Export…* now and then.
+Zoom with the mouse wheel, a touchpad pinch or the `+` and `-` keys. `Tab` hides
+the side panel, `/` searches and `Esc` closes things.
 
-Both need the WebView2 runtime, which Windows 10 and 11 already ship; the
-installer fetches it if it is missing. The build is not code-signed, so
-SmartScreen shows "Windows protected your PC" on first launch: *More info*,
-then *Run anyway*. Places live per user in `%APPDATA%\com.botanicalnetwork.app`,
-so send a places file (*Export…*) along with the app if you want the recipient
-to start with the same list.
+## Add your own places
 
-## Your places file
+The quickest way is the **i** button next to *Import places…*. It copies a
+prompt that you paste into any AI chat together with your list of places. Save
+the reply as a `.json` file and drop it on the map. The app finds the nearest
+station and its closest exit for each place, works out its category, and never
+overwrites places you already have. Anything it adjusts or skips is listed in
+the checklist, with the reason.
 
-Drop a `.json` or `.csv` file onto the map (or use *Import places*). Every
-station that holds a saved place gets a slow heartbeat ring (terracotta when
-something there is scheduled or tagged next up). Hover the station for the
-list of places with their category icons, exit gates and dates; click it for
-the full list. Each place has a category (worship, food, sights, monument,
-nature, culture, activity, shopping, other), inferred from its tags, name and
-notes unless you set `"category"` explicitly. Culture covers museums, galleries,
-libraries, theatres and art districts; activity covers escape rooms, gaming,
-sports, cinemas and workshops; sights is for viewpoints and landmarks that fit
-nowhere else. the category chips under *Saved places* narrow the
-list and draw that category's icon beside its stations so the map can be
-scanned for one type at a time. Format:
+![Each place gets the station exit nearest to it](docs/images/exit-gates.svg)
+
+You can also write the file yourself. The shortest version is a name and a
+position:
 
 ```json
 {
   "format": "botanical-network/1",
   "places": [
-    {
-      "name": "Cafe Lota",
-      "notes": "Regional Indian, go for the sabudana popcorn",
-      "source": "https://www.instagram.com/p/...",
-      "lat": 28.6132, "lon": 77.2426,
-      "tags": ["cafe", "food"]
-    }
+    { "name": "Cafe Lota", "lat": 28.6132, "lon": 77.2426, "tags": ["cafe"] }
   ]
 }
 ```
 
-`station` (id or name) and `distanceM` are optional; the app computes them from
-`lat`/`lon`. Add `"gate": "2"` for the exit gate you prefer at that station; it
-shows in the tooltip, the place card and the list. A place with coordinates and
-no gate gets the station's exit nearest to it, and the report says so. Exit
-numbers come from OpenStreetMap, which has them for about half the stations
-(146 of 275 metro stations; not, for example, Moolchand or Janakpuri East);
-elsewhere the gate stays blank. Saved places with coordinates and no gate were
-filled in the same way once, when this was added. Everyday station names such
-as "RK Ashram Marg", "INA" or "Qutub Minar" are understood. A CSV with columns
-`name,station,gate,lat,lon,notes,source,tags` works too.
-Every import ends with a report, a checklist of the file in three groups:
-
-- **Imported**: each new place with the station it was placed at and its gate.
-  Adjustments made on the way are noted under the item (a misspelt station
-  replaced by the nearest one to the coordinates, an unknown category inferred
-  instead, coordinates far from Delhi ignored, an invalid status or schedule
-  ignored).
-- **Already in your places**: rows that match a place you already have (same
-  `id`, or the same name at the same station) are skipped and marked *already
-  exists*; your notes, gates and dates are never overwritten by an import. A
-  row repeated inside the file is marked the same way. To refresh a place,
-  remove it in the app and import again.
-- **Skipped**: rows that could not be imported, with the reason (no name, a
-  station that is not in the network with a "did you mean" suggestion, no
-  station and no coordinates).
-
-Files that cannot be read at all (invalid JSON with the line and column, no
-`places` list, a CSV without a name column, an empty file) change nothing and
-the report says why. If you save a whole AI-chat reply as the file, the JSON
-block inside it is used and the report says so. *Copy report* puts the full
-checklist on the clipboard.
-
-Generate the file from a spreadsheet, with optional geocoding of names:
-
-```
-python tools/make_places.py places.csv -o my-places.json --geocode
-```
+A spreadsheet saved as CSV works too, with the columns
+`name,station,gate,lat,lon,notes,source,tags`. Every rule the import follows is
+in [docs/how-it-works.md](docs/how-it-works.md).
 
 ## Instagram inbox
 
-Send a Reel, a post, a screenshot or a plain message from your own Instagram
-account to a second account set aside as the inbox (a Professional account), and
-its places arrive in the app by themselves. A free Cloudflare Worker
-(`tools/ig-worker/`, set up as its [README](tools/ig-worker/README.md) explains)
-receives the DM, has Gemini watch and listen to the Reel (Hinglish and English
-audio, on-screen text, signboards, metro station and gate signs, the caption,
-the post's location tag and its top comments), finds each place with Google
-Places (Nominatim as a fallback), pins it to the nearest station and its nearest
-exit gate (or the gate the Reel shows), and replies in the chat: *Added Kasa
-Foods at Nehru Enclave (gate 4) under food*. Instagram passes a
-shared Reel on as its link and caption only, so the Worker fetches the video
-itself through Apify's Instagram scraper (optional, about $0.003 a post on your
-Apify account; without it only the caption is read). You can also DM just a
-post's link.
+Send a Reel, a post, a screenshot or a plain message from your Instagram account
+to a second account that you use as an inbox. A small free service on
+Cloudflare (the *Worker*) watches and listens to the Reel, finds the place, pins
+it to its station and exit gate, and replies in the chat: *Added Kasa Foods at
+Nehru Enclave (gate 4) under food*. With *Receiving* switched on in the app, the
+place appears around the time the reply does.
 
-- **No exact address** (a street stall with no name): pinned to its area
-  instead, tagged *approximate*, and the reply says so: *Added Afghani food
-  stall at Lajpat Nagar (approximate: Amar Colony) under food*.
-- **No location at all** ("comment LOCATION and I'll DM you"): the inbox
-  replies *Where is "…"?* and keeps a draft. Answer in the same chat with the
-  place's name and area or a Google Maps link and the draft is completed; reply
-  *skip* to drop it.
-- **Reel sheets**: every shared post also leaves a Markdown sheet in the inbox
-  folder's `reels/` subfolder: the caption, what is said (Hindi with English in
-  brackets), what is shown with times (*0:33: signboard ...*), the top comments
-  and which places it gave. The import never reads that folder.
-- **Outside Delhi-NCR** (more than 150 km from Connaught Place): saved as a
-  Markdown travel note for Obsidian instead of a place.
-- **In the app**: Settings > *Instagram inbox* takes the Worker address and the
-  sync token. With *Receiving* on (the default), the app keeps a live line open
-  to the Worker, which tells it the moment a DM has been read, so a place shows
-  up around the time the reply DM arrives instead of at the next check. The
-  app also checks on launch, when the window gets focus, when the line
-  reconnects (after sleep or a Wi-Fi change) and every 30 minutes as a
-  backstop; every 10 minutes while the line is down. With *Receiving* off there is no line and no timer: the app checks
-  only on launch and when you click *Check now*. Either way nothing is lost:
-  the Worker keeps what you send for 180 days, so a week away from the
-  computer just means it all arrives at the next launch. Each check, the
-  app collects what the Worker has ready, writes it as a file into the inbox
-  folder (next to your places file, `%APPDATA%\com.botanicalnetwork.app\inbox`
-  on Windows), then imports every file there it has not seen through the usual
-  import and its duplicate check, without the report dialog: a toast says
-  *Added 2 places from Instagram* (click it for the report when something was
-  skipped or adjusted). Imported files move to `inbox/done/`; files that cannot
-  be read at all go to `inbox/failed/`. The app never writes your places file
-  from outside: everything goes through the import.
-- **Two computers**: choose a synced folder (OneDrive, iCloud Drive, Dropbox)
-  as the inbox folder on both. Each computer remembers which files it has
-  imported, so the Windows and Mac apps both pick up every file, whichever of
-  them collected it from the Worker.
-- **Travel notes**: choose your Obsidian vault folder (or a folder inside it)
-  and the notes are written there as `YYYY-MM-DD Name.md`. Until a folder is
-  set, notes wait on the Worker.
-- **Browser version**: has no folders, so it imports what the Worker has ready
-  directly into the browser's storage and leaves travel notes and Reel sheets
-  on the Worker.
+![The live line: the Worker tells the app the moment a place is ready](docs/images/receiving.svg)
 
-The Worker stays inside free tiers: Gemini on a free AI Studio key (a lighter
-model takes over when the main one is busy or out of quota), at most 150
-Google Places searches a day with only the basic fields requested, and a
-Cloudflare Workflow per message so the webhook answers Meta at once.
+It handles the awkward cases too. A street stall with no address is pinned to
+its area and marked *approximate*. If a Reel hides the location ("comment
+LOCATION and I'll DM you"), the inbox asks *Where is …?*; answer with the name
+and area or a Google Maps link, or reply *skip*. Every Reel also leaves a short
+sheet in the inbox folder with what was said and shown, so you can look it up
+later. Places outside Delhi-NCR become travel notes for Obsidian. Nothing is
+lost while your computer is off: the Worker keeps what you send for 180 days,
+and the app collects it the next time it opens.
 
-## Using the app
+### Set it up
 
-- **Journey**: click a station, pick *Start here*, click another, *End here*.
-  The rest of the network fades, the route glows clay, and saved places along
-  it pulse. Click a pulsing leaf and *Add as stop* to route via it.
-  Like DMRC's own planner, up to three ranked alternatives are offered:
-  **Fastest**, **Fewest changes** and **Shortest** distance. Only the cards
-  show by default; the selected card opens into a vertical timeline (line-
-  coloured bars, change nodes with the walk time, saved places along each leg)
-  and the others fold away. *Clear* and *Save journey* stay pinned at the foot
-  of the panel; a saved journey keeps start, end, via-stops and the chosen
-  ranking for one-click reloading.
-- **Time model**: 1.5 min per km plus 0.35 min per stop (calibrated on
-  DMRC's published journey times), a platform-to-platform walk at each
-  interchange (`tools/ref/interchanges.json`, 34 stations), and an expected
-  wait of half the line's headway whenever you board a train. Headways live in
-  `tools/build_network.py`; edit either file and re-run the build to tune.
-- **Time capsule**: click any leaf. Pick a day on the timeline, slide the time
-  from sun to moon, tag it *Next up* or *Visited*. Scheduled places turn into
-  filled terracotta circles and appear under *Time capsule*.
-- **Zoom**: mouse wheel, touchpad two-finger scroll or pinch, touchscreen pinch,
-  the slider at the bottom right, or the `+` / `-` keys. Zooming is eased over a
-  few frames, so a touchpad's stream of small steps reads as one motion.
-- **Lists**: Saved places and Time capsule each show five rows and scroll
-  inside themselves (a fade at the foot means there is more), so Import,
-  Export and Settings stay within reach however many places you save. Use the
-  search box and the filter chips to narrow a long list.
-- **Keys**: `Tab` toggles the panel, `/` searches, `Esc` closes.
-- **Settings**: Lite mode disables blur and animation for very old machines;
-  Colour hints tint each line toward its official colour; *Instagram inbox*
-  connects the app to the Worker (see above).
+Allow about an hour the first time. You need two Instagram accounts (yours and
+the inbox), a free [Cloudflare](https://dash.cloudflare.com/sign-up) account, a
+Google account for a free Gemini key, a
+[Meta for Developers](https://developers.facebook.com/) account, and
+[Node.js](https://nodejs.org/) (the LTS version). Run the commands in a terminal
+opened in the `tools/instagram` folder.
 
-## Performance notes
+1. **Prepare the inbox account.** In the Instagram app, switch it to a
+   Professional account (Business or Creator, either works). Then turn on
+   *Allow access to messages*, which is in the account's message settings under
+   *Connected tools*. Without it, Instagram never passes messages on.
 
-The map is one SVG inside a composited layer with 25% overscan. While you zoom
-or drag, only that layer's CSS transform changes (GPU work, well under 1 ms of
-main-thread time per frame); the SVG is redrawn once when the gesture settles,
-which is also when node and label sizes are recomputed. During a gesture the
-heartbeat rings pause, the sidebar's frosted blur is switched off, and the
-station panel closes, so a frame is just a transform. Rings outside the
-viewport are not animated at all. Lite mode goes further and hides labels
-while moving. Measured on the development machine, a zoom frame went from
-about 12.5 ms of style and layout work to under 1 ms.
+2. **Install and sign in to Cloudflare.** Run `npm install`, then
+   `npx wrangler login`. A browser window opens; allow access.
 
-## Data pipeline
+3. **Make the Worker yours.** Run `npx wrangler kv namespace create BN_KV` and
+   copy the `id` it prints into `wrangler.jsonc`, replacing the one there. In
+   the same file, set `"ALLOWED_SENDER_IDS": ""`. The id already in it belongs
+   to the original owner, and while it is there your messages are silently
+   ignored; left empty, the first account to message the inbox becomes its
+   owner. Then run `npm run deploy` and note the address it prints, such as
+   `https://botanical-ig.your-name.workers.dev`. If Cloudflare asks you to pick
+   a `workers.dev` subdomain first, pick any name and deploy again.
 
-`tools/build_network.py` turns OpenStreetMap route relations
-(`tools/ref/osm_routes.json`, `tools/ref/osm_stopnodes.json`, ODbL) into
-`src/data/network.js`. Lines OSM has no relation for live in
-`tools/ref/extra_lines.json`. Re-run it after editing either.
+4. **Get a Gemini key.** At [Google AI Studio](https://aistudio.google.com/apikey),
+   create an API key in a new project. Leave billing off and it stays free.
 
-`tools/build_layout.py` produces the schematic map (`src/data/layout.js`).
-Interchanges, terminals and ring/loop junctions are placed by hand on an 8-unit
-grid in `tools/layout/anchors.json`; the script draws every connection between
-them at 0/45/90 degrees with at most one bend, spaces the intermediate stations
-evenly along the straight parts, offsets lines that share track, and picks a
-label side for each station (overridable in the same file). It also writes
-`tools/layout/preview.png` so a layout change can be checked without
-launching the app. The renderer rounds every bend with a circular fillet.
-Settings > Map style switches between this schematic and the geographic
-projection.
+5. **Create the Meta app.** In Meta for Developers, create an app with the use
+   case *Manage messaging & content on Instagram*. If it asks for a business
+   portfolio, create one; no Facebook Page is needed. Meta now gives new apps
+   only *API setup with Unified login*, not *Instagram login*, and that is the
+   right one. Then, under *Use cases > Customize > API setup with Unified
+   login*:
+
+   Create a configuration, edit its permissions down to `instagram_basic` and
+   `instagram_manage_messages`, and check that it says the token never expires.
+   Any redirect address will do; use your Worker address.
+
+   Add the inbox account as an *Instagram Tester*. Accept the invite on the
+   Instagram website, not in the phone app: *Settings > Website permissions >
+   Apps and websites > Tester invites*. Back in Meta, press *Generate token* and
+   copy it at once, because it is shown only once.
+
+   Last, copy the *App secret* from *App settings > Basic*. It is the only app
+   secret you need; there is no separate Instagram one.
+
+6. **Store the secrets.** Run
+   `powershell -ExecutionPolicy Bypass -File scripts/set-secrets.ps1`. It asks
+   for the Gemini key, the Instagram token and the app secret. Paste each with a
+   right-click; nothing shows while you paste, which is normal. It also makes
+   two passwords of its own, the *verify token* and the *sync token*, and saves
+   them in `.local-tokens.txt`. Keep that file, because Cloudflare will not show
+   them again. On a Mac or Linux, use `npx wrangler secret put` instead, once
+   each for `GEMINI_API_KEY`, `IG_ACCESS_TOKEN`, `IG_APP_SECRET`,
+   `IG_VERIFY_TOKEN` and `SYNC_BEARER_TOKEN`, making the last two with
+   `openssl rand -hex 32`.
+
+7. **Connect the webhook.** In the Meta app, open *Configure webhooks* under
+   *API setup with Unified login*. Enter your Worker address followed by
+   `/webhook` as the callback URL, and the verify token from
+   `.local-tokens.txt`. Press *Verify and save*, then subscribe to
+   **messages**. Skip the *Test* button; the Worker ignores Meta's sample.
+
+8. **Switch it on.** Run
+   `curl.exe -H "Authorization: Bearer YOUR-SYNC-TOKEN" https://YOUR-WORKER/health`
+   (on a Mac, `curl` without `.exe`). This subscribes the inbox account to your
+   app, which step 7 alone does not do. Each line of the answer should say
+   `true`, and *instagram* should show your inbox account as subscribed.
+
+9. **Let yourself send.** While the Meta app is in development mode, only
+   accounts added to the app can message the inbox. Add your own account as an
+   Instagram Tester too and accept the invite the same way, or switch the app
+   to *Live*.
+
+10. **Connect the app.** In Botanical Network, open *Settings > Instagram
+    inbox* and fill in the Worker address and the sync token. Leave *Receiving*
+    on. The dot next to the title turns green, with a ring while the live line
+    is open.
+
+11. **Try it.** Share a Reel from your account to the inbox account. The reply
+    comes within a minute or two, and the place appears on the map.
+
+Always test with real messages. A run started by hand from Cloudflare
+(`wrangler workflows trigger`) comes from a location Gemini refuses, and fails
+with *User location is not supported*.
+
+### Optional extras
+
+**Read the whole video (recommended).** Instagram hands the Worker only a Reel's
+link and caption, so on its own the Worker reads just the caption. With an
+[Apify](https://apify.com/) account it fetches the video too, for about a third
+of a US cent a Reel. In Apify Console, open *Settings > API & Integrations*,
+create a token with a long expiry, and add it with
+`powershell -ExecutionPolicy Bypass -File scripts/set-secrets.ps1 -Only APIFY_TOKEN`.
+When the token expires, Reels quietly fall back to the caption, so renew it in
+time.
+
+**Exact pins.** Out of the box, places are found with OpenStreetMap. For
+Google's more exact results, create a Google Cloud project with billing, enable
+*Places API (New)*, make a key limited to that API, set a quota of 150 *Text
+Search* requests a day, and add the key the same way with
+`-Only GOOGLE_PLACES_API_KEY`. The Worker also stops itself at 150 searches a
+day.
+
+**Two computers.** In *Settings > Instagram inbox*, choose a synced folder
+(OneDrive, iCloud Drive or Dropbox) as the inbox folder on both. Each computer
+remembers what it has imported, so both get every place.
+
+**Obsidian.** Choose your vault, or a folder in it, and travel notes for places
+outside Delhi-NCR are saved there.
+
+### If something goes wrong
+
+If the inbox never replies, run the check from step 8 again. If *instagram* was
+not subscribed, the check subscribes it. If it was, the sending account is
+probably not a tester yet (step 9), or another account messaged first and became
+the owner; clear the owner with
+`npx wrangler kv key delete owner --binding BN_KV --remote` and send again.
+
+If the app says *the sync token was refused*, copy the sync token from
+`.local-tokens.txt` again; one missing character is enough. If it says *Live
+line down*, the app could not reach the Worker for a moment. It keeps checking
+every 10 minutes, reconnects by itself, and nothing you sent is lost; *Check
+now* collects everything at once.
+
+If a reply says the Reel could not be read, Gemini was busy or out of its free
+quota for the day. Send the Reel again later.
+
+## Build it yourself
+
+You need [Node.js](https://nodejs.org/) (LTS), [Rust](https://rustup.rs/) and,
+on Windows, Visual Studio Build Tools with the C++ workload.
+
+```
+npm install          # once
+npm run dev          # opens the app while you work on it
+npm run build        # Windows installer, in src-tauri/target/release/bundle/nsis/
+npm run package      # after a build: a share folder and zip in dist/windows/
+npm run package:web  # the browser version, no build needed: dist/web/
+```
+
+The Mac app is built on GitHub's Macs whenever the app changes on `main`, and
+`npm run fetch:mac` downloads it into `dist/macos/`. For a quick look without
+building anything, open `src/index.html` in Edge or Chrome.
+
+## What is where
+
+```
+src/          the app itself: index.html, style.css, app.js
+src-tauri/    the desktop shell for Windows and Mac
+places/       ready-made place lists and small samples
+tools/        scripts that build the metro map from OpenStreetMap
+  data/       their inputs: lines, stations, exits, interchanges
+  layout/     hand-placed positions for the schematic map
+  instagram/  the Instagram inbox Worker (Cloudflare)
+platforms/    what goes into each download: read-me files, the web launcher
+docs/         how the app works in detail, and the pictures in this file
+```
+
+More detail lives in [docs/how-it-works.md](docs/how-it-works.md) (import
+rules, journey times, the map data),
+[tools/instagram/README.md](tools/instagram/README.md) (the Worker) and
+[platforms/macos/README.md](platforms/macos/README.md) (the Mac build).
+
+Map data © OpenStreetMap contributors (ODbL).

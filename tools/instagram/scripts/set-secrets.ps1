@@ -1,4 +1,4 @@
-# Stores the Worker's secrets with Wrangler. Run it yourself in a terminal, from tools/ig-worker:
+# Stores the Worker's secrets with Wrangler. Run it yourself in a terminal, from tools/instagram:
 #
 #   powershell -ExecutionPolicy Bypass -File scripts/set-secrets.ps1
 #   powershell -ExecutionPolicy Bypass -File scripts/set-secrets.ps1 -Only GEMINI_API_KEY

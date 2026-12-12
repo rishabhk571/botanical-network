@@ -1,6 +1,6 @@
 [package]
 name = "botanical-network"
-version = "0.1.0"
+version = "0.2.0"
 description = "Delhi Metro map with saved places, route planning and visit scheduling"
 authors = ["Botanical Network"]
 edition = "2021"

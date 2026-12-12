@@ -1,9 +1,9 @@
-Botanical Network 0.1.0 for Mac  -  Delhi Metro map with your saved places
+Botanical Network 0.2.0 for Mac  -  Delhi Metro map with your saved places
 ==========================================================================
 
 WHAT IS IN THIS FOLDER
 
-  Botanical Network_0.1.0_universal.dmg   the app, for Apple Silicon and Intel
+  Botanical Network_0.2.0_universal.dmg   the app, for Apple Silicon and Intel
                                           Macs.
   places/delhi-all-places.json            every place from the sender's own map,
                                           with exit gates and categories. Drop

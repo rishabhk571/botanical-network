@@ -1,13 +1,17 @@
+# Installed packages and build output (regenerated)
 node_modules/
 src-tauri/target/
 src-tauri/gen/
 dist/
 tools/layout/anchors.auto.json
+.wrangler/
 *.log
+
+# Secrets: never commit these
+.local-tokens.txt
+.dev.vars*
+
+# Local settings and system files
 .claude/settings.local.json
 .DS_Store
 Thumbs.db
-tools/ig-worker/node_modules/
-tools/ig-worker/.wrangler/
-tools/ig-worker/.dev.vars*
-tools/ig-worker/.local-tokens.txt

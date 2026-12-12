@@ -1,10 +1,10 @@
 """Build src/data/network.js + network.json from OpenStreetMap route relations.
 
 Source data (fetched from the Overpass API, Sept 2026):
-  ref/osm_routes.json     - type=route relations for Delhi Metro / Noida Metro / Rapid Metro
-  ref/osm_stopnodes.json  - every stop_position node referenced by those relations
-  ref/extra_lines.json    - hand-maintained lines that OSM has no relation for (Namo Bharat)
-  ref/osm_entrances.json  - railway=subway_entrance / train_station_entrance nodes in Delhi-NCR
+  data/osm_routes.json     - type=route relations for Delhi Metro / Noida Metro / Rapid Metro
+  data/osm_stopnodes.json  - every stop_position node referenced by those relations
+  data/extra_lines.json    - hand-maintained lines that OSM has no relation for (Namo Bharat)
+  data/osm_entrances.json  - railway=subway_entrance / train_station_entrance nodes in Delhi-NCR
                             (Overpass, Dec 2026; only railway, ref and name kept): the numbered
                             exit gates, attached to their stations as `gates`
 
@@ -20,7 +20,7 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-REF = os.path.join(HERE, "ref")
+REF = os.path.join(HERE, "data")
 OUT_DIR = os.path.join(ROOT, "src", "data")
 
 
@@ -135,7 +135,7 @@ for lid, lname, colour, relids, group, headway in LINES:
     seq = [s for i, s in enumerate(seq) if i == 0 or s != seq[i - 1]]
     lines_out.append({"id": lid, "name": lname, "colour": colour, "group": group, "headway": headway, "stations": seq})
 
-# Hand-maintained lines (no usable OSM relation): see ref/extra_lines.json
+# Hand-maintained lines (no usable OSM relation): see data/extra_lines.json
 extra_path = os.path.join(REF, "extra_lines.json")
 if os.path.exists(extra_path):
     with open(extra_path, encoding="utf-8") as f:
@@ -219,7 +219,7 @@ for line in lines_out:
         groups.setdefault(sid, set()).add(line["group"])
 interchanges = sorted(sid for sid, g in groups.items() if len(g) > 1)
 
-# platform-to-platform walking minutes at interchanges (tools/ref/interchanges.json)
+# platform-to-platform walking minutes at interchanges (tools/data/interchanges.json)
 ix_path = os.path.join(REF, "interchanges.json")
 ix = {"default": 3, "stations": {}, "pairs": {}}
 if os.path.exists(ix_path):

@@ -38,71 +38,26 @@ App <──WebSocket /live: {"type":"queue","ids":[...]} the moment a DM is save
 
 ## Set up
 
-Run everything from this folder (`tools/ig-worker`).
+The step-by-step setup is under *Instagram inbox > Set it up* in the main
+[README](../../README.md). Run every command from this folder. A few details for
+whoever maintains the Worker:
 
-1. **Install and log in.** `npm install`, then `npx wrangler login` (opens the
-   browser to authorise Wrangler on your Cloudflare account).
-2. **KV.** `npx wrangler kv namespace create BN_KV` and put the `id` it prints
-   into `wrangler.jsonc` (`kv_namespaces[0].id`).
-3. **Deploy.** `npm run deploy`. Wrangler prints the address, e.g.
-   `https://botanical-ig.<your-subdomain>.workers.dev`. The first deploy asks
-   you to pick the `workers.dev` subdomain if your account has none.
-4. **Keys** (each in its own project, so one can't spend the other's quota):
-   - *Gemini*: an API key from Google AI Studio on a project **without
-     billing**, so it stays on the free tier.
-   - *Google Places*: a Google Cloud project with billing, **Places API (New)**
-     enabled, a key restricted to that API, a quota of 150 *Text Search
-     requests per day*, and a budget alert. The Worker also stops itself at
-     `PLACES_DAILY_CAP` (150) searches a day and requests only
-     `places.id,places.displayName,places.formattedAddress,places.location,places.types`.
-   - *Instagram*: a Meta app with the use case *Manage messaging & content on
-     Instagram*, owned by a business portfolio. New apps get the **Instagram
-     API with Unified Login** (graph.facebook.com); *API setup with Instagram
-     login* is no longer offered to them. No Facebook Page is needed. The inbox
-     account must be a Professional account with *Allow access to messages*
-     on (switch it in the Instagram app first). In *Use cases > Customize >
-     API setup with Unified login*:
-     1. *Create new configuration*, then *Edit permissions* down to
-        `instagram_basic` and `instagram_manage_messages`, and check that the
-        preview says the token never expires. *Use this configuration*; any
-        HTTPS redirect URL will do (the Worker address), as the token comes
-        from step 2, not from the login link.
-     2. *Add account*: invite the inbox account as an **Instagram Tester** and
-        accept at instagram.com > Settings > Website permissions > Apps and
-        websites > Tester Invites. *Generate token* and copy it (shown once).
-     3. Copy the **Meta app secret** from *App settings > Basic* (it signs the
-        webhooks; there is no separate Instagram app secret).
-5. **Secrets.** `powershell -ExecutionPolicy Bypass -File scripts/set-secrets.ps1`.
-   It asks for the Gemini key, the Instagram token and the app secret (input
-   hidden) and generates `IG_VERIFY_TOKEN` and `SYNC_BEARER_TOKEN` into
-   `.local-tokens.txt` (gitignored). Rerun with `-Only NAME` to change one.
-   The Google Places key is optional: without it places are found with
-   Nominatim and the station named in the Reel. Add it with `-WithPlaces`, or
-   later with `-Only GOOGLE_PLACES_API_KEY` (no redeploy needed).
-   The Apify token is optional too, but without it a shared Reel or post is read
-   from its caption only: Instagram's webhook sends a shared post as its link and
-   caption, never the video. Copy a personal API token from Apify Console >
-   Settings > API & Integrations and add it with `-WithApify` or
-   `-Only APIFY_TOKEN`.
-6. **Webhook.** In *API setup with Unified login > Configure webhooks* (the
-   **Instagram** object of the Meta app): callback URL
-   `<worker address>/webhook`, verify token from `.local-tokens.txt`,
-   *Verify and save*, then subscribe to **messages**. That alone delivers
-   nothing: the inbox account must also subscribe the app, which the Worker
-   does on the first `/health` call (step 8) and re-checks every Monday. In
-   development mode only accounts with a role on the app can message the
-   inbox, so invite the account you send from as an Instagram Tester too, or
-   switch the app to Live. Don't press the dashboard's *Test* button before
-   the owner is pinned: its sample (entry id `0`) is ignored, but nothing
-   else proves the pipe.
-7. **App.** Settings > *Instagram inbox*: the Worker address and the sync token
-   from `.local-tokens.txt`.
-8. **Check.** `curl -H "Authorization: Bearer <sync token>" <worker address>/health`
-   answers with booleans and status codes: every secret set, KV, the Gemini
-   models, the Places key, today's Places use, the Apify token and today's
-   Apify runs, the Instagram account the token
-   covers and whether it is subscribed to `messages` (subscribing it if not),
-   and whether an owner is set.
+`scripts/set-secrets.ps1` asks for the Gemini key, the Instagram token and the
+app secret (input hidden), and generates `IG_VERIFY_TOKEN` and
+`SYNC_BEARER_TOKEN` into `.local-tokens.txt` (gitignored, never committed). Rerun
+it with `-Only NAME` to change one, or `-WithPlaces` / `-WithApify` to add the
+optional keys. Secrets take effect without a redeploy.
+
+`/health` (bearer: the sync token) answers with booleans and status codes: every
+secret set, KV, the Gemini models, the Places key and today's use, the Apify
+token and today's runs, the Instagram account the token covers and whether it is
+subscribed to `messages` (subscribing it if not), whether an owner is set, and
+`liveApps`, the number of apps on the live line. A weekly cron re-checks the
+subscription.
+
+The Places key, kept in a project of its own so it can't spend Gemini's quota,
+is capped at `PLACES_DAILY_CAP` (150) searches a day and asks only for
+`places.id,places.displayName,places.formattedAddress,places.location,places.types`.
 
 ## Who may use the inbox
 
@@ -110,11 +65,14 @@ With `ALLOWED_SENDER_IDS` empty, the first account that messages the inbox
 becomes its owner (stored in KV as `owner`) and everyone else is ignored. To pin
 it, read the id with `npx wrangler kv key get owner --binding BN_KV --remote` and
 put it (comma-separated for several) into `ALLOWED_SENDER_IDS` in
-`wrangler.jsonc`, then deploy.
+`wrangler.jsonc`, then deploy. The committed value is the original owner's id;
+anyone deploying their own copy replaces it.
 
-For the first live test, set `LOG_WEBHOOKS` to `"1"`: raw webhook bodies are
-kept in KV under `log:` for 3 days (`npx wrangler kv key list --binding BN_KV
---prefix log: --remote`). Set it back to `"0"` afterwards.
+For a first live test, set `LOG_WEBHOOKS` to `"1"`: raw webhook bodies are kept
+in KV under `log:` for 3 days (`npx wrangler kv key list --binding BN_KV --prefix
+log: --remote`). Set it back to `"0"` afterwards. Don't start runs by hand with
+`wrangler workflows trigger`: they run from a region Gemini refuses ("User
+location is not supported").
 
 ## What it does with a message
 
