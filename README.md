@@ -17,10 +17,10 @@ Metro as an optional layer.
 
 Download the latest version from the [Releases](../../releases) page.
 
-**Windows 10 or 11:** run `Botanical Network_0.2.0_x64-setup.exe`. The app is
-not signed, so Windows may say *Windows protected your PC*: click *More info*,
-then *Run anyway*. This happens once. If you would rather not install anything,
-the portable `.exe` runs as it is.
+**Windows 10 or 11:** run the `setup.exe`. The app is not signed, so Windows
+may say *Windows protected your PC*: click *More info*, then *Run anyway*. This
+happens once. If you would rather not install anything, the `portable.exe` runs
+as it is.
 
 **Mac (macOS 11 or later):** open the `.dmg` and drag the app into
 Applications. The first launch is blocked because Apple has not checked the
@@ -28,7 +28,7 @@ app: click *Done*, open *System Settings > Privacy & Security*, scroll down and
 click *Open Anyway*. On macOS 14 or earlier you can Control-click the app and
 choose *Open* instead.
 
-**Any other computer:** unzip the browser version and double-click
+**Any other computer:** unzip the `web.zip` and double-click
 `Open Botanical Network.html`. Your places are then kept in that browser, so use
 *Export…* now and then to keep a copy.
 
@@ -37,8 +37,9 @@ them.
 
 ## First steps
 
-Drop `places/delhi-all-places.json` onto the map (or press *Import places…*)
-to start with a ready-made list. A checklist shows what came in.
+Drop `delhi-all-places.json` onto the map (or press *Import places…*) to start
+with a ready-made list; it is on the Releases page and in the `places` folder.
+A checklist shows what came in.
 
 Hover a station to see what is saved there. Click a station and choose *Start
 here*, then another and choose *End here*. The app offers up to three routes
