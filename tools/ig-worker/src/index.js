@@ -4,17 +4,20 @@
 //   POST /webhook      `messages` events: verify X-Hub-Signature-256, start a Workflow per DM, 200 at once
 //   GET  /queue        places and travel notes ready for the app        (Authorization: Bearer SYNC_BEARER_TOKEN)
 //   POST /queue/ack    {"ids": [...]} once the app has saved them        (bearer)
+//   GET  /live         WebSocket for an open app (Receiving): a {"type":"queue","ids":[...]} nudge whenever
+//                      a DM queues something. Token as the second subprotocol: "bn-live, <sync token>"
 //   GET  /health       which secrets work, as booleans only, and subscribes the inbox account
 //                      to the app's `messages` webhook if it is not yet  (bearer)
 //   cron (weekly)      re-checks that subscription (the Unified Login token does not expire)
 import { PlaceWorkflow } from './workflow.js';
+import { LiveHub, LIVE_PROTOCOL, LIVE_NAME, liveConnections } from './live.js';
 import { parseWebhook, ensureSubscribed } from './lib/instagram.js';
 import { listQueue, ackQueue, senderAllowed, placesUsedToday } from './lib/store.js';
 import { PLACES_FIELD_MASK } from './lib/geo.js';
 import { apifyHealth } from './lib/apify.js';
-import { FORMAT, hmacSha256Hex, safeEqual, sha256Hex } from './lib/util.js';
+import { FORMAT, hmacSha256Hex, safeEqual, sha256Hex, offeredToken } from './lib/util.js';
 
-export { PlaceWorkflow };
+export { PlaceWorkflow, LiveHub };
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -29,6 +32,14 @@ function bearerOk(request, env) {
   if (!env.SYNC_BEARER_TOKEN) return false;
   const h = request.headers.get('Authorization') || '';
   return safeEqual(h.replace(/^Bearer\s+/i, ''), env.SYNC_BEARER_TOKEN);
+}
+
+// The live line. The token never goes in the URL (observability logs URLs).
+function openLive(request, env) {
+  if ((request.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return text('expected a WebSocket upgrade', 426);
+  const token = offeredToken(request.headers.get('Sec-WebSocket-Protocol'), LIVE_PROTOCOL);
+  if (!env.SYNC_BEARER_TOKEN || !token || !safeEqual(token, env.SYNC_BEARER_TOKEN)) return text('unauthorized', 401);
+  return env.LIVE_HUB.getByName(LIVE_NAME).fetch(request);
 }
 
 async function handleWebhook(request, env, ctx) {
@@ -74,6 +85,7 @@ async function health(env) {
   }
   if (env.APIFY_TOKEN) out.apify = await apifyHealth(env);
   if (env.IG_ACCESS_TOKEN) out.instagram = await ensureSubscribed(env);
+  out.liveApps = await liveConnections(env);
   out.owner = (env.ALLOWED_SENDER_IDS || '') ? 'pinned by ALLOWED_SENDER_IDS' : (await env.BN_KV.get('owner')) ? 'set on first DM' : 'not set yet (first DM sets it)';
   return out;
 }
@@ -91,6 +103,8 @@ export default {
       }
       if (request.method === 'POST') return handleWebhook(request, env, ctx);
     }
+
+    if (path === '/live') return openLive(request, env);
 
     if (path === '/queue' || path === '/queue/ack' || path === '/health') {
       if (!bearerOk(request, env)) return json({ error: 'unauthorized' }, 401);

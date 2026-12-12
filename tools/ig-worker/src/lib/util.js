@@ -41,6 +41,13 @@ export function safeEqual(a, b) {
   return diff === 0;
 }
 
+// The token an app offers when it opens the live line: browsers can't set an Authorization header on a
+// WebSocket, so it rides as the second subprotocol ("bn-live, <token>"). Null when the header lacks it.
+export function offeredToken(header, protocol) {
+  const parts = String(header || '').split(',').map(x => x.trim()).filter(Boolean);
+  return parts[0] === protocol && parts.length === 2 ? parts[1] : null;
+}
+
 // Instagram caps a text message at 1000 UTF-8 bytes.
 export function truncateBytes(s, max) {
   s = String(s);

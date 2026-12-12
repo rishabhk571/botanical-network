@@ -8,6 +8,7 @@ import { sendText, pickMedia, kindLabel, permalink, findInstagramLink } from './
 import { extractMapsLinks, resolveMapsLink } from './lib/geo.js';
 import { locatePlace, toObsidianNote, toReelSheet, draftOf, mergeFollowUp, replyText, addedSummary } from './lib/pipeline.js';
 import { enqueue, getDrafts, setDrafts } from './lib/store.js';
+import { notifyApps } from './live.js';
 
 const NET = { retries: { limit: 3, delay: '10 seconds', backoff: 'exponential' }, timeout: '2 minutes' };
 const UPLOAD = { retries: { limit: 2, delay: '15 seconds', backoff: 'exponential' }, timeout: '5 minutes' };
@@ -127,10 +128,10 @@ export class PlaceWorkflow extends WorkflowEntrypoint {
     }
 
     const summary = await step.do('save results', async () => {
-      const added = [], notes = [], missing = [];
+      const added = [], notes = [], missing = [], queued = [];
       for (const r of results) {
-        if (r.kind === 'place') { await enqueue(env, 'place', r.place); added.push(addedSummary(r.place)); }
-        else if (r.kind === 'note') { const n = toObsidianNote(r.p, r.geo); await enqueue(env, 'note', n); notes.push({ name: n.name, city: n.city }); }
+        if (r.kind === 'place') { queued.push(await enqueue(env, 'place', r.place)); added.push(addedSummary(r.place)); }
+        else if (r.kind === 'note') { const n = toObsidianNote(r.p, r.geo); queued.push(await enqueue(env, 'note', n)); notes.push({ name: n.name, city: n.city }); }
         else missing.push(draftOf(r.p, source));
       }
       if (media) { if (missing.length) await setDrafts(env, msg.sender, [...missing, ...(await getDrafts(env, msg.sender))]); }
@@ -138,11 +139,15 @@ export class PlaceWorkflow extends WorkflowEntrypoint {
       const out = { added, notes, missing: missing.map(d => d.name), waiting: (remaining || []).map(d => d.name) };
       if (media) {
         const s = toReelSheet({ source, kind: kindLabel(media), post, caption, sheet, summary: out });
-        await enqueue(env, 'sheet', s);
+        queued.push(await enqueue(env, 'sheet', s));
         out.sheet = s.filename;
       }
-      return out;
+      return { ...out, queued };
     });
+
+    // Open apps pull at once (Settings > Instagram inbox > Receiving). The ids let an app retry while
+    // the queue listing, which KV makes eventually consistent across locations, catches up.
+    if (summary.queued?.length) await step.do('tell the app', () => notifyApps(env, { ids: summary.queued }));
 
     await say(replyText(summary));
     return { model, ...summary, ...(why.length ? { notes_on_media: why } : {}) };

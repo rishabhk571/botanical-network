@@ -16,13 +16,15 @@ Instagram DM ──webhook──> Worker /webhook ──> Workflow (one run per 
                                                 ├─ KV queue: places, Obsidian notes (>150 km), Reel sheets
                                                 └─ DM reply: "Added X at Station under food"
 App ──GET /queue, POST /queue/ack (bearer)──> Worker
+App <──WebSocket /live: {"type":"queue","ids":[...]} the moment a DM is saved── Worker (LiveHub)
 ```
 
 ## Files
 
 | Path | What it does |
 | --- | --- |
-| `src/index.js` | Routes: `/webhook` (Meta verify + signed POST), `/queue`, `/queue/ack`, `/health`; weekly cron re-checks the webhook subscription |
+| `src/index.js` | Routes: `/webhook` (Meta verify + signed POST), `/queue`, `/queue/ack`, `/live`, `/health`; weekly cron re-checks the webhook subscription |
+| `src/live.js` | `LiveHub` Durable Object: holds the open apps' WebSockets (hibernating) and nudges them when the Workflow queues something |
 | `src/workflow.js` | `PlaceWorkflow`: media upload, Gemini, follow-up merging, geocoding, queueing, reply |
 | `src/lib/apify.js` | Apify's Instagram scraper: a shared post's media files, location tag and top comments; daily cap |
 | `src/lib/gemini.js` | Files API upload (streamed, fixed length), prompts, `PLACE_SCHEMA` / `MEDIA_SCHEMA`, model fallback |
@@ -135,7 +137,10 @@ kept in KV under `log:` for 3 days (`npx wrangler kv key list --binding BN_KV
   inbox folder's `reels/` subfolder.
 - **Places found**: located with the Maps link's pin, Google Places, Nominatim,
   or the station named in the Reel (in that order); a named station is kept when
-  it is within 3 km of the place, else the nearest station is used.
+  it is within 3 km of the place, else the nearest station is used. The exit
+  gate is the one the Reel shows or says, else the station's exit nearest the
+  pin (OpenStreetMap numbers exits at about half the stations; the gate stays
+  blank at the rest). An approximate pin gets an equally approximate gate.
 - **No exact address**: a place with no name of its own (a street stall), or
   one that can't be found by name, is pinned to its area (from the video, the
   caption, the comments or the post's location tag) when Nominatim knows it as a
@@ -149,14 +154,22 @@ kept in KV under `log:` for 3 days (`npx wrangler kv key list --binding BN_KV
 - **More than 150 km from Delhi**: a Markdown note for Obsidian.
 - Meta retries the same delivery: each message id runs once.
 
-Free-plan budgets: Workers KV allows 1,000 writes a day and Workflows 3,000 steps
-a day; one Reel uses about 10 to 20 steps and a handful of writes.
+Free-plan budgets: Workers KV allows 1,000 writes and 1,000 lists a day, and
+Workflows 3,000 steps a day; one Reel uses about 10 to 20 steps and a handful of
+writes. Every pull of `/queue` is one list, which is why the app doesn't poll
+fast. Instead an open app holds a WebSocket to `/live` (*Receiving* in its
+settings), and the Workflow's last step tells it to pull. The `LiveHub` Durable
+Object hibernates between nudges, and the app's "ping" every 30 seconds is
+answered "pong" by the runtime without waking it, so an idle line costs nothing.
+The app sends the sync token as the second WebSocket subprotocol
+(`bn-live, <token>`), never in the URL. `/health` reports `liveApps`, the number
+of apps connected.
 
 ## Tests
 
 ```
-npm test            # unit tests (station matching, Maps links, merging, replies, Apify, area pins, sheets)
-npm run test:dry    # the Worker under wrangler dev against mock APIs: 42 checks
+npm test            # unit tests (station matching, Maps links, merging, replies, Apify, area pins, sheets, exit gates)
+npm run test:dry    # the Worker under wrangler dev against mock APIs: 49 checks
 node test/dry-run.mjs --keep   # same, then leaves it running at http://127.0.0.1:8787
                                # with a filled queue (sync token test-sync) for the app
 ```

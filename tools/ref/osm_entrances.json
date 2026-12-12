@@ -1,0 +1,5929 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-12T18:36:57Z"
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 410057646,
+   "lat": 28.642983,
+   "lon": 77.2221067,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "New Delhi Metro Station Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 457278272,
+   "lat": 28.6704008,
+   "lon": 77.4163644,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 663770596,
+   "lat": 28.6767807,
+   "lon": 77.2247356,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Civil Lines Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 663770597,
+   "lat": 28.6769871,
+   "lon": 77.2249833,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Civil Lines Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 663770711,
+   "lat": 28.6946828,
+   "lon": 77.2148869,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Vishwavidyalaya Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 728128617,
+   "lat": 28.658028,
+   "lon": 77.2302318,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Chandni Chowk Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 928592947,
+   "lat": 28.6340158,
+   "lon": 77.2193402,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Rajiv Chowk Metro Gate No 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 928597607,
+   "lat": 28.6336414,
+   "lon": 77.2207506,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Rajiv Chowk Metro Gate No 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 928597611,
+   "lat": 28.6330365,
+   "lon": 77.2210877,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 928597613,
+   "lat": 28.6316211,
+   "lon": 77.2202119,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Rajiv Chowk Metro Gate No 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 928597615,
+   "lat": 28.6315921,
+   "lon": 77.2192365,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "6",
+    "name": "Rajiv Chowk Metro Gate No 6"
+   }
+  },
+  {
+   "type": "node",
+   "id": 928610585,
+   "lat": 28.6337363,
+   "lon": 77.2187521,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Rajiv Chowk Metro Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 928610588,
+   "lat": 28.6323385,
+   "lon": 77.2183526,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "7",
+    "name": "Rajiv Chowk Metro Gate No 7"
+   }
+  },
+  {
+   "type": "node",
+   "id": 928610590,
+   "lat": 28.6329347,
+   "lon": 77.2182419,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "8",
+    "name": "Rajiv Chowk Metro Gate No 8"
+   }
+  },
+  {
+   "type": "node",
+   "id": 938409510,
+   "lat": 28.642554,
+   "lon": 77.2239608,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "New Delhi Metro Station Airport Line"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1658809246,
+   "lat": 28.5515736,
+   "lon": 77.2517423,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Nehru Place Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1664244803,
+   "lat": 28.4593643,
+   "lon": 77.0724337,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Millennium City Centre Gurugram Metro Station Gate #3",
+    "name:en": "Millennium City Centre Gurugram Metro Station Gate #3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2471585446,
+   "lat": 28.6862158,
+   "lon": 77.2219507,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Vidhan Sabha Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2471585451,
+   "lat": 28.6878245,
+   "lon": 77.2217523,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Vidhan Sabha Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2592537222,
+   "lat": 28.6493157,
+   "lon": 77.2267525,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Chawri Bazaar Gate Number 3",
+    "name:en": "Chawri Bazaar Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3171969268,
+   "lat": 28.6389639,
+   "lon": 77.2084881,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Ramakrishna Ashram Marg Metro Station Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3171969269,
+   "lat": 28.6391435,
+   "lon": 77.2081697,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Ramakrishna Ashram Marg Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3171969271,
+   "lat": 28.6398217,
+   "lon": 77.2087563,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Ramakrishna Ashram Marg Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3509601661,
+   "lat": 28.4823502,
+   "lon": 77.1025803,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Guru Dronacharya Metro Station Gate #2",
+    "name:en": "Guru Dronacharya Metro Station Gate #2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3511890976,
+   "lat": 28.4799184,
+   "lon": 77.0801462,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "M G Road Metro Station Gate #2",
+    "name:en": "M G Road Metro Station Gate #2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3511902806,
+   "lat": 28.4792453,
+   "lon": 77.0800422,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "M G Road Metro Station Gate #1",
+    "name:en": "M G Road Metro Station Gate #1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3560199031,
+   "lat": 28.6446782,
+   "lon": 77.2234077,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "New Delhi Metro Station Gate 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3572572200,
+   "lat": 28.6436415,
+   "lon": 77.2217373,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "New Delhi Metro Station Gate No 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3572572201,
+   "lat": 28.643585,
+   "lon": 77.2236228,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "New Delhi Metro Station Gate 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3572572202,
+   "lat": 28.6427375,
+   "lon": 77.2232711,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "New Delhi Metro Station Airport Line"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3643733168,
+   "lat": 28.5972488,
+   "lon": 77.2108969,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Lok Kalyan Marg Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3643733191,
+   "lat": 28.5980331,
+   "lon": 77.2114948,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Lok Kalyan Marg Metro Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3744313962,
+   "lat": 28.6150769,
+   "lon": 77.212504,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Central Secretariat Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3744313963,
+   "lat": 28.6150989,
+   "lon": 77.2119663,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Central Secretariat Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3744340816,
+   "lat": 28.6287649,
+   "lon": 77.211347,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3744490970,
+   "lat": 28.6168094,
+   "lon": 77.2130562,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Central Secretariat Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3746071221,
+   "lat": 28.6020376,
+   "lon": 77.2291791,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Khan Market"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3746071222,
+   "lat": 28.6023792,
+   "lon": 77.2293582,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Khan Market"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749875,
+   "lat": 28.6189016,
+   "lon": 77.0333278,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749876,
+   "lat": 28.6197017,
+   "lon": 77.0331663,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749877,
+   "lat": 28.6199105,
+   "lon": 77.0451329,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749878,
+   "lat": 28.6205408,
+   "lon": 77.0449993,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749879,
+   "lat": 28.6214311,
+   "lon": 77.0558484,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749880,
+   "lat": 28.621997,
+   "lon": 77.0556597,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749881,
+   "lat": 28.624284,
+   "lon": 77.0649881,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749882,
+   "lat": 28.6251236,
+   "lon": 77.0652082,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749883,
+   "lat": 28.6292662,
+   "lon": 77.0776836,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749884,
+   "lat": 28.6300823,
+   "lon": 77.0774935,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749885,
+   "lat": 28.632963,
+   "lon": 77.0870034,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749886,
+   "lat": 28.6335404,
+   "lon": 77.0863378,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749887,
+   "lat": 28.6400844,
+   "lon": 77.1050722,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818749888,
+   "lat": 28.6406486,
+   "lon": 77.104978,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760624,
+   "lat": 28.6422428,
+   "lon": 77.1783267,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760625,
+   "lat": 28.6427115,
+   "lon": 77.178235,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760626,
+   "lat": 28.6436406,
+   "lon": 77.1130016,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760627,
+   "lat": 28.643748,
+   "lon": 77.1884739,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "8",
+    "name": "Gate No.8"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760628,
+   "lat": 28.6439856,
+   "lon": 77.1126897,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760629,
+   "lat": 28.6441872,
+   "lon": 77.188524,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Gate No.4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760630,
+   "lat": 28.6439966,
+   "lon": 77.2001545,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Jhandewalan Metro Station Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760632,
+   "lat": 28.6448073,
+   "lon": 77.1691291,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760633,
+   "lat": 28.6451195,
+   "lon": 77.1694812,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760634,
+   "lat": 28.6488586,
+   "lon": 77.1228034,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760635,
+   "lat": 28.649245,
+   "lon": 77.122599,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760636,
+   "lat": 28.6512429,
+   "lon": 77.1581594,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "7",
+    "name": "Shadipur"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760637,
+   "lat": 28.6517421,
+   "lon": 77.158531,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Shadipur"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760638,
+   "lat": 28.6523772,
+   "lon": 77.1317185,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760639,
+   "lat": 28.6530349,
+   "lon": 77.1315351,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760640,
+   "lat": 28.6558904,
+   "lon": 77.1507145,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760641,
+   "lat": 28.6578256,
+   "lon": 77.1430402,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3818760642,
+   "lat": 28.6582165,
+   "lon": 77.142655,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4039562068,
+   "lat": 28.506526,
+   "lon": 77.1744264,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Chhatarpur Metro Station Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4039562085,
+   "lat": 28.5070073,
+   "lon": 77.1754171,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Chhatarpur Metro Station Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4406070173,
+   "lat": 28.4584742,
+   "lon": 77.071673,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Millennium City Centre Gurugram Metro Station Gate #3",
+    "name:en": "Millennium City Centre Gurugram Metro Station Gate #3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4594376833,
+   "lat": 28.6605039,
+   "lon": 77.2297797,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Chandni Chowk Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4798577245,
+   "lat": 28.4816997,
+   "lon": 77.1023071,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Guru Dronacharya Metro Station Gate #1",
+    "name:en": "Guru Dronacharya Metro Station Gate #1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5056205486,
+   "lat": 28.6265764,
+   "lon": 77.2190574,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Janpath Metro Station Gate Number 2",
+    "name:en": "Janpath Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5068201605,
+   "lat": 28.6303952,
+   "lon": 77.2233419,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "6",
+    "name": "Barakhambha Road"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5068205451,
+   "lat": 28.6307933,
+   "lon": 77.2236541,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Barakhambha Road"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5068205453,
+   "lat": 28.6298695,
+   "lon": 77.2242637,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Barakhambha Road"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5068205964,
+   "lat": 28.6302584,
+   "lon": 77.2245925,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Barakhambha Road"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5068209029,
+   "lat": 28.629575,
+   "lon": 77.2257846,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Barakhambha Road"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5068209232,
+   "lat": 28.6296769,
+   "lon": 77.2245609,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Barakhambha Road"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5247558834,
+   "lat": 28.5737805,
+   "lon": 77.2078999,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5273446052,
+   "lat": 28.6165071,
+   "lon": 77.2115007,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Central Secretariat Metro Gate No. 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5273446908,
+   "lat": 28.6174987,
+   "lon": 77.2116805,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Central Secretariat Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5273451147,
+   "lat": 28.6880625,
+   "lon": 77.2212689,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Vidhan Sabha Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5277259839,
+   "lat": 28.5439365,
+   "lon": 77.2061026,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Hauz Khas Gate #2",
+    "name:en": "Hauz Khas Gate #2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5498959373,
+   "lat": 28.5856537,
+   "lon": 77.2128138,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Jor Bagh Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5511370878,
+   "lat": 28.5205168,
+   "lon": 77.2014464,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Saket Metro Station Gate No 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5568836028,
+   "lat": 28.5206476,
+   "lon": 77.2031596,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Saket Metro Station Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5568836031,
+   "lat": 28.5204374,
+   "lon": 77.2018125,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5573744287,
+   "lat": 28.5454274,
+   "lon": 77.2072571,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Hauz Khas Metro Gate No 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5577533597,
+   "lat": 28.5221137,
+   "lon": 77.2030977,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Saket Metro Station Gate No 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5578381112,
+   "lat": 28.5410212,
+   "lon": 77.2328012,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Chirag Delhi Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5578381113,
+   "lat": 28.5407068,
+   "lon": 77.2318286,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Chirag Delhi Metro Gate No. 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5578381441,
+   "lat": 28.5584913,
+   "lon": 77.1627199,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Vasant Vihar Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5578451970,
+   "lat": 28.6325837,
+   "lon": 77.2180901,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Rajiv Chowk"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5586450405,
+   "lat": 28.5295468,
+   "lon": 77.2044309,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Malviya Nagar Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5669881380,
+   "lat": 28.5580136,
+   "lon": 77.1625993,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Vasant Vihar Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5669881791,
+   "lat": 28.5585044,
+   "lon": 77.1631419,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Vasant Vihar Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5677933256,
+   "lat": 28.5569508,
+   "lon": 77.1747357,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Munirka Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5677933258,
+   "lat": 28.5421712,
+   "lon": 77.2394788,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Greater Kailash Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5677933259,
+   "lat": 28.610759,
+   "lon": 77.2124173,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Seva Teerth Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5677934277,
+   "lat": 28.5469786,
+   "lon": 77.2520129,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5677934278,
+   "lat": 28.5470165,
+   "lon": 77.1940221,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "IIT Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5677934279,
+   "lat": 28.5416094,
+   "lon": 77.2331131,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Chirag Delhi Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5677934280,
+   "lat": 28.610013,
+   "lon": 77.2111253,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Seva Teerth Metro Station Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5677935471,
+   "lat": 28.5576928,
+   "lon": 77.1737984,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Munirka Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5677935473,
+   "lat": 28.5413966,
+   "lon": 77.2374837,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Greater Kailash Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5677935474,
+   "lat": 28.6104987,
+   "lon": 77.2114659,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Seva Teerth Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5682973239,
+   "lat": 28.5281711,
+   "lon": 77.2057314,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Malviya Nagar Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5694131520,
+   "lat": 28.5460343,
+   "lon": 77.2516793,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Nehru Enclave"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5695691746,
+   "lat": 28.625175,
+   "lon": 77.0654593,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Uttam Nagar East Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5695691753,
+   "lat": 28.5277665,
+   "lon": 77.2056484,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Malviya Nagar Metro Station Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5695695466,
+   "lat": 28.5565893,
+   "lon": 77.1742994,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Munirka Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5714671378,
+   "lat": 28.5421195,
+   "lon": 77.2218774,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Panchsheel Park Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5714672063,
+   "lat": 28.5423113,
+   "lon": 77.2201347,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Panchsheel Park Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5714673162,
+   "lat": 28.542837,
+   "lon": 77.221131,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Panchsheel Park Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5715382919,
+   "lat": 28.5862085,
+   "lon": 77.2122484,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Jor Bagh Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5715389217,
+   "lat": 28.5734038,
+   "lon": 77.2089757,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Gate No. 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5715389218,
+   "lat": 28.57512,
+   "lon": 77.2094308,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5715392711,
+   "lat": 28.5851527,
+   "lon": 77.2121761,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Jor Bagh Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5715392713,
+   "lat": 28.5866609,
+   "lon": 77.2123138,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Jor Bagh (Elevator)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5715392990,
+   "lat": 28.5854627,
+   "lon": 77.2127228,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Jor Bagh (Elevator)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5721282022,
+   "lat": 28.6482839,
+   "lon": 77.2258492,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Chawri Bazaar Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5732543209,
+   "lat": 28.5599061,
+   "lon": 77.2068843,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5732543996,
+   "lat": 28.5668653,
+   "lon": 77.2074705,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "AIIMS Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5738751508,
+   "lat": 28.5893826,
+   "lon": 77.1697824,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Durgabai Deshmukh South Campus"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5738752559,
+   "lat": 28.589082,
+   "lon": 77.1699963,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Durgabai Deshmukh South Campus Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5738752560,
+   "lat": 28.5896868,
+   "lon": 77.1687525,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Durgabai Deshmukh South Campus Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5738752631,
+   "lat": 28.5893946,
+   "lon": 77.1689401,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5758573848,
+   "lat": 28.6422354,
+   "lon": 77.1778516,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5766333455,
+   "lat": 28.6084297,
+   "lon": 77.140201,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Delhi Cantt Metro Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5766333457,
+   "lat": 28.6087918,
+   "lon": 77.1406172,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Delhi Cantt Metro Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5773501989,
+   "lat": 28.5692497,
+   "lon": 77.2388902,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Lajpat Nagar (Pink Line)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5773502061,
+   "lat": 28.5705321,
+   "lon": 77.2359209,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Lajpat Nagar (Violet Line)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5773502068,
+   "lat": 28.5702683,
+   "lon": 77.2368366,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Lajpat Nagar (Pink Line)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5790140142,
+   "lat": 28.6250585,
+   "lon": 77.2172811,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "okhla head"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5794949111,
+   "lat": 28.5598046,
+   "lon": 77.2072577,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5794949113,
+   "lat": 28.5464895,
+   "lon": 77.2499029,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5794949114,
+   "lat": 28.5453197,
+   "lon": 77.2509683,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5794949115,
+   "lat": 28.5454058,
+   "lon": 77.250398,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5794949354,
+   "lat": 28.5451043,
+   "lon": 77.2505638,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5794949355,
+   "lat": 28.5467977,
+   "lon": 77.2515731,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5804015429,
+   "lat": 28.5281438,
+   "lon": 77.2054176,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Malviya Nagar Metro Station Lift Number 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5808684726,
+   "lat": 28.6299084,
+   "lon": 77.2770782,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Laxmi Nagar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5818161570,
+   "lat": 28.6471102,
+   "lon": 77.3162221,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Anand Vihar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5848638308,
+   "lat": 28.5565396,
+   "lon": 77.1753108,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Munirka Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5884769589,
+   "lat": 28.5789723,
+   "lon": 77.1752015,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Sir M Vishweshwaraiah Moti Bagh Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5884769591,
+   "lat": 28.5702466,
+   "lon": 77.1868852,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Bhikaji Kama Place Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5884779003,
+   "lat": 28.5787723,
+   "lon": 77.1753633,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Sir M Vishweshwaraiah Moti Bagh Metro Station Lift Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5950267737,
+   "lat": 28.6047973,
+   "lon": 77.2892996,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Mayur Vihar - I (Blue Line)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5985180341,
+   "lat": 28.5297293,
+   "lon": 77.2047721,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Malviya Nagar Metro Station Lift Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6053795913,
+   "lat": 28.6446145,
+   "lon": 77.1996673,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Jhandewalan Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6053796782,
+   "lat": 28.6442851,
+   "lon": 77.2003687,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Jhandewalan Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6112995939,
+   "lat": 28.5658596,
+   "lon": 77.2485518,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Vinobapuri Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6128609981,
+   "lat": 28.5843922,
+   "lon": 77.239286,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6148020165,
+   "lat": 28.5680481,
+   "lon": 77.2083743,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "AIIMS Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6161686875,
+   "lat": 28.6677731,
+   "lon": 77.2296933,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "7",
+    "name": "Kashmere Gate"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6161690830,
+   "lat": 28.6672317,
+   "lon": 77.2283223,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Kashmere Gate"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6166529732,
+   "lat": 28.6494912,
+   "lon": 77.2375634,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Jama Masjid Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6168885114,
+   "lat": 28.6678046,
+   "lon": 77.2294978,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "7",
+    "name": "Kashmere Gate"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6173216964,
+   "lat": 28.5684161,
+   "lon": 77.2203631,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "South Extension"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6173217286,
+   "lat": 28.5667803,
+   "lon": 77.208098,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "AIIMS Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6173217287,
+   "lat": 28.5684523,
+   "lon": 77.2199159,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "South Extension"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6180324529,
+   "lat": 28.6340376,
+   "lon": 77.218902,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Rajiv Chowk"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6191428411,
+   "lat": 28.6254336,
+   "lon": 77.2335473,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Mandi House"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6191428413,
+   "lat": 28.6259127,
+   "lon": 77.2340788,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Mandi House"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6191428414,
+   "lat": 28.6258306,
+   "lon": 77.23444,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Mandi House Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6191428420,
+   "lat": 28.6258661,
+   "lon": 77.2337792,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Mandi House Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6194483462,
+   "lat": 28.6408308,
+   "lon": 77.2391841,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6198752464,
+   "lat": 28.5659791,
+   "lon": 77.2508102,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Vinobapuri Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6198752667,
+   "lat": 28.5659329,
+   "lon": 77.248922,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Vinobapuri"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6202144620,
+   "lat": 28.6787895,
+   "lon": 77.2246653,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Civil Lines Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6205819670,
+   "lat": 28.5738461,
+   "lon": 77.2097301,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Dilli Haat - INA Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6205820658,
+   "lat": 28.5735141,
+   "lon": 77.2097544,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "6",
+    "name": "Dilli Haat - INA Metro Station Gate Number 6"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6205820699,
+   "lat": 28.574087,
+   "lon": 77.2097021,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "INA (Yellow Line)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6205820982,
+   "lat": 28.5742491,
+   "lon": 77.2091369,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "INA (Yellow Line)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6205820983,
+   "lat": 28.5739921,
+   "lon": 77.2090234,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6213742110,
+   "lat": 28.6226262,
+   "lon": 77.2138823,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Patel Chowk Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6223177506,
+   "lat": 28.6305091,
+   "lon": 77.2414363,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "ITO Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6223284170,
+   "lat": 28.6949108,
+   "lon": 77.2142873,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Vishwavidyalaya Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6223284346,
+   "lat": 28.6954826,
+   "lon": 77.2145447,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Vishwavidyalaya Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6225480698,
+   "lat": 28.6368606,
+   "lon": 77.1292776,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Mayapuri Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6257674812,
+   "lat": 28.6982527,
+   "lon": 77.2074418,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "GTB Nagar Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6258194785,
+   "lat": 28.5699826,
+   "lon": 77.188904,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Bhikaji Cama Place Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6297788261,
+   "lat": 28.5514022,
+   "lon": 77.1842277,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "R. K. Puram Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6297789747,
+   "lat": 28.5511904,
+   "lon": 77.1846382,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "R. K. Puram Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6354435917,
+   "lat": 28.6054841,
+   "lon": 77.2980247,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Shree Ram Mandir Mayur Vihar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6354435922,
+   "lat": 28.6057071,
+   "lon": 77.2977308,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Shree Ram Mandir Mayur Vihar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6362065481,
+   "lat": 28.5723446,
+   "lon": 77.2574955,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Ashram Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6362065484,
+   "lat": 28.5732315,
+   "lon": 77.2587959,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Ashram Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6362647075,
+   "lat": 28.569016,
+   "lon": 77.2076122,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "AIIMS Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6385422571,
+   "lat": 28.5707731,
+   "lon": 77.2366217,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Lajpat Nagar (Violet Line)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6385537597,
+   "lat": 28.6113043,
+   "lon": 77.21221,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Seva Teerth Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6385735818,
+   "lat": 28.6405299,
+   "lon": 77.1046808,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6388607369,
+   "lat": 28.6993624,
+   "lon": 77.2043112,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "GTB Nagar Metro Gate No. 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6388607370,
+   "lat": 28.6981948,
+   "lon": 77.2047656,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "GTB Nagar Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6402505568,
+   "lat": 28.5493312,
+   "lon": 77.25605,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6402505570,
+   "lat": 28.5502158,
+   "lon": 77.2560213,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Kalkaji Mandir Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6402505576,
+   "lat": 28.549108,
+   "lon": 77.2562375,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Kalkaji Mandir Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6402508989,
+   "lat": 28.5502152,
+   "lon": 77.2569996,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Kalkaji Mandir Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6419226659,
+   "lat": 28.6985905,
+   "lon": 77.2057865,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "GTB Nagar Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6419226662,
+   "lat": 28.6977495,
+   "lon": 77.2068111,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "GTB Nagar Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6473646419,
+   "lat": 28.5579716,
+   "lon": 77.2069335,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6474960126,
+   "lat": 28.5465916,
+   "lon": 77.1954547,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "IIT Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6474975464,
+   "lat": 28.5583566,
+   "lon": 77.2064967,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6475259566,
+   "lat": 28.5587073,
+   "lon": 77.2065818,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6498242804,
+   "lat": 28.5800621,
+   "lon": 77.3638493,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6498242807,
+   "lat": 28.5798197,
+   "lon": 77.3635164,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6515969511,
+   "lat": 28.618408,
+   "lon": 77.2791867,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6537347632,
+   "lat": 28.6179996,
+   "lon": 77.2795616,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Akshardham Metro Station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6537356066,
+   "lat": 28.6181209,
+   "lon": 77.2794723,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6539240965,
+   "lat": 28.6257287,
+   "lon": 77.2195151,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Janpath Metro Station Gate Number 3",
+    "name:en": "Janpath Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6553107233,
+   "lat": 28.5699941,
+   "lon": 77.2369633,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6563089420,
+   "lat": 28.5492792,
+   "lon": 77.258981,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Kalkaji Mandir Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6563096443,
+   "lat": 28.5886102,
+   "lon": 77.2330167,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6563096681,
+   "lat": 28.5890035,
+   "lon": 77.2338031,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6563097900,
+   "lat": 28.5905765,
+   "lon": 77.2335728,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6651519179,
+   "lat": 28.6725901,
+   "lon": 77.1692212,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6699155480,
+   "lat": 28.627817,
+   "lon": 77.2405177,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "ITO Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6699155481,
+   "lat": 28.6281048,
+   "lon": 77.2418878,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "ITO Metro Gate No. 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6699155482,
+   "lat": 28.6276667,
+   "lon": 77.2419627,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "6",
+    "name": "ITO Metro Gate No. 6"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6699155483,
+   "lat": 28.6275305,
+   "lon": 77.2402112,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "ITO Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6699181081,
+   "lat": 28.6055975,
+   "lon": 77.2975219,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Shree Ram Mandir Mayur Vihar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6749964769,
+   "lat": 28.5420026,
+   "lon": 77.2400151,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Greater Kailash Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6763880406,
+   "lat": 28.6491071,
+   "lon": 77.1233565,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Rajouri Garden"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6764023863,
+   "lat": 28.6516116,
+   "lon": 77.158053,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "6",
+    "name": "Shadipur"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6766995943,
+   "lat": 28.5685485,
+   "lon": 77.2199598,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "South Extension"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6766995947,
+   "lat": 28.5688745,
+   "lon": 77.2202899,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "South Extension"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6766995949,
+   "lat": 28.5691827,
+   "lon": 77.2202677,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "South Extension"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6766995950,
+   "lat": 28.5689353,
+   "lon": 77.2188724,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "South Extension"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6769351761,
+   "lat": 28.5440149,
+   "lon": 77.2648065,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Govind Puri"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6817191942,
+   "lat": 28.6306175,
+   "lon": 77.2769424,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Laxmi Nagar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6817191948,
+   "lat": 28.630749,
+   "lon": 77.2776662,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Laxmi Nagar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6837340225,
+   "lat": 28.6304933,
+   "lon": 77.277251,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6851091557,
+   "lat": 28.6306074,
+   "lon": 77.2778476,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Laxmi Nagar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6851091560,
+   "lat": 28.6304559,
+   "lon": 77.2776252,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Laxmi Nagar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6866932711,
+   "lat": 28.5512962,
+   "lon": 77.251755,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Nehru Place Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6869949766,
+   "lat": 28.6472176,
+   "lon": 77.3157947,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Anand Vihar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6869949778,
+   "lat": 28.6465697,
+   "lon": 77.3153908,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6870050009,
+   "lat": 28.6130174,
+   "lon": 77.3089237,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Trilokpuri Sanjay Lake"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6870084873,
+   "lat": 28.5726142,
+   "lon": 77.2589477,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Ashram"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6881956408,
+   "lat": 28.5462174,
+   "lon": 77.2520796,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Nehru Enclave"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6884723098,
+   "lat": 28.4570157,
+   "lon": 77.0974152,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1A"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6884723100,
+   "lat": 28.4578332,
+   "lon": 77.0971703,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6884723104,
+   "lat": 28.456852,
+   "lon": 77.096768,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2A"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6884723106,
+   "lat": 28.4578052,
+   "lon": 77.0965031,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6884753059,
+   "lat": 28.4464278,
+   "lon": 77.1000781,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2B"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6884961739,
+   "lat": 28.6198149,
+   "lon": 77.3054388,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "East Vinod Nagar-Mayur Vihar 2 Gate No.1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6885040767,
+   "lat": 28.4877456,
+   "lon": 77.0932294,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6885040770,
+   "lat": 28.4871704,
+   "lon": 77.0928029,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6892881447,
+   "lat": 28.5724414,
+   "lon": 77.2588387,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Ashram Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6900297486,
+   "lat": 28.5554412,
+   "lon": 77.2420902,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Kailash Colony Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7041824910,
+   "lat": 28.5640838,
+   "lon": 77.3334644,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Botanical Garden"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7151095177,
+   "lat": 28.6272389,
+   "lon": 77.3742378,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Noida Electronic City"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7151095178,
+   "lat": 28.6275537,
+   "lon": 77.3745959,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Noida Electronic City"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7242638952,
+   "lat": 28.6586999,
+   "lon": 77.2371695,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Lal Quila Metro Station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7262908476,
+   "lat": 28.610178,
+   "lon": 77.2114287,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Seva Teerth Metro Station Lift Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7266462424,
+   "lat": 28.6383777,
+   "lon": 77.2414351,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Gate No. 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7883930540,
+   "lat": 28.4716096,
+   "lon": 77.0722428,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "IFFCO Chowk Metro Station Gate #2",
+    "name:en": "IFFCO Chowk Metro Station Gate #2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7883930541,
+   "lat": 28.4722325,
+   "lon": 77.0727233,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "IFFCO Chowk Metro Station Gate #1",
+    "name:en": "IFFCO Chowk Metro Station Gate #1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7883988272,
+   "lat": 28.4940158,
+   "lon": 77.1489709,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Ghitorni Metro Station Gate No 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7883988273,
+   "lat": 28.4935795,
+   "lon": 77.1492863,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Ghitorni Metro Station Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7883993661,
+   "lat": 28.4810005,
+   "lon": 77.1256546,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Arjan Garh Metro Station Gate No 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7883993662,
+   "lat": 28.4802991,
+   "lon": 77.1256173,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Arjan Garh Metro Station Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7884014388,
+   "lat": 28.4992862,
+   "lon": 77.1609111,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Sultanpur Metro Station Gate No 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7884014389,
+   "lat": 28.4988096,
+   "lon": 77.1611203,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Sultanpur Metro Station Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7884091992,
+   "lat": 28.5131366,
+   "lon": 77.18645,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Qutab Minar Metro Station Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7884405168,
+   "lat": 28.5435152,
+   "lon": 77.2057805,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Hauz Khas Gate #1",
+    "name:en": "Hauz Khas Gate #1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890240461,
+   "lat": 28.7294669,
+   "lon": 77.148933,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Haiderpur Badli Mor Metro Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890240462,
+   "lat": 28.7299245,
+   "lon": 77.1496318,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Haiderpur Badli Mor Metro Gate No 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890391146,
+   "lat": 28.6952575,
+   "lon": 77.2151663,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Vishwavidyalaya Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890500583,
+   "lat": 28.7028641,
+   "lon": 77.1932092,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Model Town Metro Gate No 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890500584,
+   "lat": 28.7025506,
+   "lon": 77.1939935,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Model Town Metro Gate No 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890504503,
+   "lat": 28.7062535,
+   "lon": 77.1824284,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Azadpur Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890504504,
+   "lat": 28.7071569,
+   "lon": 77.1804614,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Azadpur Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890504585,
+   "lat": 28.7029061,
+   "lon": 77.1941509,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Model Town Metro Gate No 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890504586,
+   "lat": 28.7032298,
+   "lon": 77.1933821,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Model Town Metro Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890523556,
+   "lat": 28.7452826,
+   "lon": 77.1375137,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Samaypur Badli Metro Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890531027,
+   "lat": 28.7264073,
+   "lon": 77.1626106,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Jahangirpuri Metro Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890531028,
+   "lat": 28.725781,
+   "lon": 77.1630821,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Jahangirpuri Metro Gate No 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890531029,
+   "lat": 28.7255775,
+   "lon": 77.1627193,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Jahangirpuri Metro Gate No 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890531030,
+   "lat": 28.7262101,
+   "lon": 77.1622435,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Jahangirpuri Metro Gate No 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890560643,
+   "lat": 28.738864,
+   "lon": 77.1399542,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890560644,
+   "lat": 28.7387045,
+   "lon": 77.1403252,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890733521,
+   "lat": 28.7170014,
+   "lon": 77.1703599,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Adarsh Nagar Metro Gate No 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890733522,
+   "lat": 28.7163633,
+   "lon": 77.1709072,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Adarsh Nagar Metro Gate No 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890733523,
+   "lat": 28.7161455,
+   "lon": 77.1705356,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Adarsh Nagar Metro Gate No 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7890733524,
+   "lat": 28.7167649,
+   "lon": 77.1700118,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Adarsh Nagar Metro Gate No 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7953255537,
+   "lat": 28.4989254,
+   "lon": 77.4126208,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9078868493,
+   "lat": 28.656798,
+   "lon": 77.2370315,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Lal Quila Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9093635358,
+   "lat": 28.641018,
+   "lon": 77.2949144,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Preet Vihar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9100588455,
+   "lat": 28.6584922,
+   "lon": 77.2365752,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Lal Quila Metro Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9100600429,
+   "lat": 28.6563772,
+   "lon": 77.2364519,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Lal Quila Metro Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9107546083,
+   "lat": 28.6203813,
+   "lon": 77.3047111,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "East Vinod Nagar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9279862910,
+   "lat": 28.6416722,
+   "lon": 77.2952206,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Preet Vihar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9542979284,
+   "lat": 28.6519765,
+   "lon": 77.1580325,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Shadipur"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9548099883,
+   "lat": 28.5888695,
+   "lon": 77.256707,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9548099884,
+   "lat": 28.5883443,
+   "lon": 77.2573534,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9548099885,
+   "lat": 28.5895572,
+   "lon": 77.2567981,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9589361962,
+   "lat": 28.4232025,
+   "lon": 77.1048825,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2A"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9589361964,
+   "lat": 28.4232013,
+   "lon": 77.1054753,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1A"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9648212738,
+   "lat": 28.6584462,
+   "lon": 77.2898879,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Krishna Nagar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9936576814,
+   "lat": 28.6116349,
+   "lon": 76.9785885,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9936576815,
+   "lat": 28.6116691,
+   "lon": 76.9775124,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9936590376,
+   "lat": 28.6154496,
+   "lon": 77.0848532,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9936590377,
+   "lat": 28.6171196,
+   "lon": 77.0852689,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No.2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9936590378,
+   "lat": 28.6139987,
+   "lon": 77.0849906,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No.3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9936615717,
+   "lat": 28.6117391,
+   "lon": 76.9766467,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9937092494,
+   "lat": 28.5579553,
+   "lon": 77.161185,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Vasant Vihar Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9937092498,
+   "lat": 28.5460603,
+   "lon": 77.1951405,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "IIT Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9939612580,
+   "lat": 28.6721609,
+   "lon": 77.1391247,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9939612581,
+   "lat": 28.6734133,
+   "lon": 77.1394755,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942154101,
+   "lat": 28.6124403,
+   "lon": 76.9863604,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942154106,
+   "lat": 28.6129952,
+   "lon": 76.9862877,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942154110,
+   "lat": 28.6123932,
+   "lon": 76.9875022,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419057,
+   "lat": 28.6023919,
+   "lon": 77.0255742,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419058,
+   "lat": 28.6025635,
+   "lon": 77.0258031,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419059,
+   "lat": 28.5974164,
+   "lon": 77.0331663,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419060,
+   "lat": 28.597213,
+   "lon": 77.0330216,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419061,
+   "lat": 28.5925557,
+   "lon": 77.0404619,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419062,
+   "lat": 28.5923457,
+   "lon": 77.0402867,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419063,
+   "lat": 28.586787,
+   "lon": 77.0491787,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419064,
+   "lat": 28.5865813,
+   "lon": 77.0490139,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419065,
+   "lat": 28.5813825,
+   "lon": 77.0572123,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419066,
+   "lat": 28.5812033,
+   "lon": 77.0570538,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419067,
+   "lat": 28.5746448,
+   "lon": 77.0651915,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419068,
+   "lat": 28.574523,
+   "lon": 77.0649651,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419069,
+   "lat": 28.5659715,
+   "lon": 77.067168,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942419070,
+   "lat": 28.5659885,
+   "lon": 77.0668925,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942467605,
+   "lat": 28.5897442,
+   "lon": 77.0829522,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942467606,
+   "lat": 28.5882896,
+   "lon": 77.0840248,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942467607,
+   "lat": 28.5881445,
+   "lon": 77.0830652,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942467608,
+   "lat": 28.6015137,
+   "lon": 77.0824975,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942467609,
+   "lat": 28.6026363,
+   "lon": 77.0828261,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942467610,
+   "lat": 28.6018614,
+   "lon": 77.0821575,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942777389,
+   "lat": 28.549801,
+   "lon": 77.1865036,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "R. K. Puram Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942777394,
+   "lat": 28.5502997,
+   "lon": 77.1852974,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "R. K. Puram Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942777395,
+   "lat": 28.5491004,
+   "lon": 77.1864738,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "R. K. Puram Metro Gate No. 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942777402,
+   "lat": 28.541541,
+   "lon": 77.2293354,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Chirag Delhi Metro Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9942777403,
+   "lat": 28.5419786,
+   "lon": 77.2301678,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Chirag Delhi Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115020,
+   "lat": 28.7018065,
+   "lon": 77.1654036,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115021,
+   "lat": 28.7019733,
+   "lon": 77.1658795,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115022,
+   "lat": 28.7022694,
+   "lon": 77.1666887,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Gate No. 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115023,
+   "lat": 28.7020896,
+   "lon": 77.1646367,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115024,
+   "lat": 28.7023194,
+   "lon": 77.1652797,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115045,
+   "lat": 28.7047416,
+   "lon": 77.1807322,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Azadpur Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115046,
+   "lat": 28.6246927,
+   "lon": 77.1362131,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115047,
+   "lat": 28.6229616,
+   "lon": 77.1368057,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Naraina Vihar Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115048,
+   "lat": 28.5692795,
+   "lon": 77.1888019,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Bhikaji Cama Place Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115049,
+   "lat": 28.5758102,
+   "lon": 77.1978631,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943115050,
+   "lat": 28.5758633,
+   "lon": 77.1996907,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943458603,
+   "lat": 28.650704,
+   "lon": 77.2380872,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Jama Masjid Metro Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943458604,
+   "lat": 28.6506159,
+   "lon": 77.2371064,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Jama Masjid Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943458608,
+   "lat": 28.651483,
+   "lon": 77.238176,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Jama Masjid Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943458609,
+   "lat": 28.6389453,
+   "lon": 77.2414492,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943458613,
+   "lat": 28.6397214,
+   "lon": 77.2400611,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943458614,
+   "lat": 28.6377339,
+   "lon": 77.2407177,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9943458615,
+   "lat": 28.6295035,
+   "lon": 77.2410054,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "ITO Metro Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9952636891,
+   "lat": 28.6278003,
+   "lon": 77.0790775,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9952687885,
+   "lat": 28.5662217,
+   "lon": 77.1227208,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9952687886,
+   "lat": 28.5650833,
+   "lon": 77.1218854,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9952687887,
+   "lat": 28.5638154,
+   "lon": 77.1226672,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9956086291,
+   "lat": 28.6599591,
+   "lon": 77.2303187,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Chandni Chowk Metro Gate No. 2",
+    "name:en": "Chandni Chowk Metro Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9967796789,
+   "lat": 28.5906056,
+   "lon": 77.2330195,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Jawaharlal Nehru Stadium"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9969678880,
+   "lat": 28.5594199,
+   "lon": 77.2746241,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9969678881,
+   "lat": 28.5596588,
+   "lon": 77.2744676,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9969678882,
+   "lat": 28.5597244,
+   "lon": 77.2755869,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Gate No. 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9969678883,
+   "lat": 28.5601842,
+   "lon": 77.2754528,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10221267678,
+   "lat": 28.6032031,
+   "lon": 77.2277244,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Khan Market"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10583235918,
+   "lat": 28.5843334,
+   "lon": 77.23829,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10597908285,
+   "lat": 28.6024203,
+   "lon": 77.2278222,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Khan Market",
+    "name:en": "Khan Market"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10721866293,
+   "lat": 28.5831816,
+   "lon": 77.2395341,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10766370142,
+   "lat": 28.6369163,
+   "lon": 77.2870236,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10766370144,
+   "lat": 28.636512,
+   "lon": 77.28705,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10766370151,
+   "lat": 28.6367819,
+   "lon": 77.2868279,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10767844717,
+   "lat": 28.6364204,
+   "lon": 77.2868251,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10767844719,
+   "lat": 28.6362,
+   "lon": 77.2863832,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10799307447,
+   "lat": 28.7073548,
+   "lon": 77.1796093,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10832172017,
+   "lat": 28.5433366,
+   "lon": 77.2040142,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Hauz Khas Metro Gate No 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10908485584,
+   "lat": 28.6910482,
+   "lon": 77.2791203,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Maujpur-Babarpur"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10914196824,
+   "lat": 28.6412242,
+   "lon": 77.2947144,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Preet Vihar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10917409311,
+   "lat": 28.7018312,
+   "lon": 77.2861865,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gokulpuri"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10969310413,
+   "lat": 28.6570533,
+   "lon": 77.2301955,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Chandni Chowk Gate 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11034898964,
+   "lat": 28.6035543,
+   "lon": 77.2899208,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Mayur Vihar Phase 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11037816650,
+   "lat": 28.5453455,
+   "lon": 77.2970425,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Jasola Vihar Shaheen Bagh Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11041721103,
+   "lat": 28.4597606,
+   "lon": 77.0737943,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Millennium City Centre Gurugram Metro Station Gate #4",
+    "name:en": "Millennium City Centre Gurugram Metro Station Gate #4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11042027074,
+   "lat": 28.4716627,
+   "lon": 77.0728156,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "IFFCO Chowk Metro Station Gate #3",
+    "name:en": "IFFCO Chowk Metro Station Gate #3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11042027075,
+   "lat": 28.5063882,
+   "lon": 77.1748018,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Chhatarpur Metro Station Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11068819604,
+   "lat": 28.5537241,
+   "lon": 77.2646156,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11115123914,
+   "lat": 28.668902,
+   "lon": 77.2264759,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Kashmere Gate Metro Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11123345916,
+   "lat": 28.6432957,
+   "lon": 77.2232493,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "New Delhi Metro Station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11203142794,
+   "lat": 28.5508405,
+   "lon": 77.0455849,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11203142795,
+   "lat": 28.5505696,
+   "lon": 77.0453784,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11203142796,
+   "lat": 28.5512434,
+   "lon": 77.0448714,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11203142797,
+   "lat": 28.5510997,
+   "lon": 77.0447481,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11278930703,
+   "lat": 28.7277886,
+   "lon": 77.4728018,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11278972692,
+   "lat": 28.6673495,
+   "lon": 77.3668311,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11278972696,
+   "lat": 28.6664511,
+   "lon": 77.3673601,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No. 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11279794814,
+   "lat": 28.6683922,
+   "lon": 77.3685073,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11279794819,
+   "lat": 28.7256567,
+   "lon": 77.4711845,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11279794821,
+   "lat": 28.7262322,
+   "lon": 77.470376,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11279794831,
+   "lat": 28.728254,
+   "lon": 77.4722167,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11279874650,
+   "lat": 28.6990625,
+   "lon": 77.4458363,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11279874655,
+   "lat": 28.7003584,
+   "lon": 77.4460289,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11304936420,
+   "lat": 28.5903794,
+   "lon": 77.233542,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11335757052,
+   "lat": 28.4977943,
+   "lon": 77.0901859,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "2: Gateway Tower"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11385293897,
+   "lat": 28.720261,
+   "lon": 77.1074903,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Rithala"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11385293898,
+   "lat": 28.7207022,
+   "lon": 77.106976,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Rithala"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11385293899,
+   "lat": 28.7205763,
+   "lon": 77.1078977,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Rithala"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11389593064,
+   "lat": 28.6247682,
+   "lon": 77.3045993,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Mandawali - West Vinod Nagar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11397545194,
+   "lat": 28.6680472,
+   "lon": 77.2290528,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "8",
+    "name": "Kashmere Gate Metro Gate Number 8"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11432262705,
+   "lat": 28.7451601,
+   "lon": 77.1376015,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Samaypur Badld"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11452098414,
+   "lat": 28.6701633,
+   "lon": 77.4163074,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11518618228,
+   "lat": 28.675827,
+   "lon": 77.3123952,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Jhilmil"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11518618235,
+   "lat": 28.6756002,
+   "lon": 77.3123981,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Jhilmil"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11581298916,
+   "lat": 28.631501,
+   "lon": 77.3106445,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "IP Extension"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11581298925,
+   "lat": 28.6321952,
+   "lon": 77.3110947,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "IP Extension"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11581298930,
+   "lat": 28.6324753,
+   "lon": 77.3109763,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "IP Extension"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11581298940,
+   "lat": 28.6318149,
+   "lon": 77.3105223,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "IP Extension"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11594571152,
+   "lat": 28.6411954,
+   "lon": 77.2951013,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Preet Vihar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11697454698,
+   "lat": 28.5512962,
+   "lon": 77.2514257,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Nehru Place Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11826592219,
+   "lat": 28.5768764,
+   "lon": 77.1115641,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Sadar Bazar Cantonment Metro Station Lift Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11826592223,
+   "lat": 28.5768044,
+   "lon": 77.1119304,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Sadar Bazar Cantonment Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11872972486,
+   "lat": 28.6695534,
+   "lon": 77.2280888,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Kashmere Gate Metro Gate Number 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11919222682,
+   "lat": 28.6653276,
+   "lon": 77.2846481,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "East Azad Nagar Gate No.2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11919222684,
+   "lat": 28.6652163,
+   "lon": 77.2843347,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "East Azad Nagar Gate No.1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11973744661,
+   "lat": 28.6253299,
+   "lon": 77.2337691,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Mandi House Metro Station Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11973750071,
+   "lat": 28.6253027,
+   "lon": 77.2343462,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Mandi House Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12011132641,
+   "lat": 28.4102283,
+   "lon": 77.3116111,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Gate 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12011132644,
+   "lat": 28.4113908,
+   "lon": 77.311512,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Gate 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12053808018,
+   "lat": 28.6434879,
+   "lon": 77.1887308,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "7",
+    "name": "Gate No.7"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12053808019,
+   "lat": 28.6439002,
+   "lon": 77.1889145,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Gate No.5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12053808040,
+   "lat": 28.6437308,
+   "lon": 77.1886832,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "6",
+    "name": "Gate No.6"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12053808041,
+   "lat": 28.6441221,
+   "lon": 77.1883845,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No.3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12092445154,
+   "lat": 28.459147,
+   "lon": 77.072736,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Millennium City Centre Gurugram Metro Station Gate #1",
+    "name:en": "Millennium City Centre Gurugram Metro Station Gate #1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12149316871,
+   "lat": 28.6481241,
+   "lon": 77.0846455,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12149316872,
+   "lat": 28.6473816,
+   "lon": 77.0849773,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12236483126,
+   "lat": 28.5637784,
+   "lon": 77.1210743,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Domestic Airport Departure",
+    "name:en": "Domestic Airport Departure"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12236483138,
+   "lat": 28.5652417,
+   "lon": 77.1206676,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Domestic Airport Arrival",
+    "name:en": "Domestic Airport Arrival"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12552579057,
+   "lat": 28.7071977,
+   "lon": 77.1260921,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Rohini East Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12552579066,
+   "lat": 28.7072402,
+   "lon": 77.1260269,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Rohini East Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12552579071,
+   "lat": 28.7077958,
+   "lon": 77.1261917,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Rohini East Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12552579097,
+   "lat": 28.7076603,
+   "lon": 77.1264509,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Rohini East Metro Station Lift Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12564906462,
+   "lat": 28.6683798,
+   "lon": 77.22661,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Kashmere Gate Metro Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12564974900,
+   "lat": 28.668922,
+   "lon": 77.2284425,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "6",
+    "name": "Kashmere Gate Metro Gate Number 6"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12588445751,
+   "lat": 28.6494924,
+   "lon": 77.2264239,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Chawri Bazaar Metro Gate Number 2",
+    "name:en": "Chawri Bazaar Metro Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12588445755,
+   "lat": 28.6492344,
+   "lon": 77.2262903,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Chawri Bazaar Metro Gate Number 2",
+    "name:en": "Chawri Bazaar Metro Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12593027564,
+   "lat": 28.6275942,
+   "lon": 77.2416019,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12690343953,
+   "lat": 28.6087592,
+   "lon": 77.1399271,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Delhi Cantt Metro Lift Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12690343999,
+   "lat": 28.6090455,
+   "lon": 77.1403912,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Delhi Cantt Metro Lift Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12753522220,
+   "lat": 28.6573937,
+   "lon": 77.2365208,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Lal Quila Metro Lift Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12753522238,
+   "lat": 28.6583812,
+   "lon": 77.2372216,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Lal Quila Metro Lift Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12785368114,
+   "lat": 28.6444907,
+   "lon": 77.1998114,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1A",
+    "name": "Jhandewalan Metro Station Gate Number 1A"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12785434864,
+   "lat": 28.6443814,
+   "lon": 77.1993253,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Jhandewalan Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12787838074,
+   "lat": 28.57805,
+   "lon": 77.1757394,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Sir M Vishweshwaraiah Moti Bagh Metro Station Lift Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12787838075,
+   "lat": 28.5777993,
+   "lon": 77.1758578,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Sir M Vishweshwaraiah Moti Bagh Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12787838076,
+   "lat": 28.5780579,
+   "lon": 77.1768366,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Sir M Vishweshwaraiah Moti Bagh Metro Station Lift Number 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12799910136,
+   "lat": 28.5551168,
+   "lon": 77.2419182,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Kailash Colony Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12799910138,
+   "lat": 28.5551499,
+   "lon": 77.2418696,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Kailash Colony Metro Station Lift Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12818483441,
+   "lat": 28.5768392,
+   "lon": 77.1117768,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1A",
+    "name": "Sadar Bazar Cantonment Metro Station Gate Number 1A"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12818483458,
+   "lat": 28.5770475,
+   "lon": 77.1117395,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Sadar Bazar Cantonment Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12829446174,
+   "lat": 28.7072648,
+   "lon": 77.1260089,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Rohini East Metro Station Lift Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12833065115,
+   "lat": 28.6391131,
+   "lon": 77.208242,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Ramakrishna Ashram Marg Metro Station Lift Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12833065116,
+   "lat": 28.6395358,
+   "lon": 77.2087414,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Ramakrishna Ashram Marg Metro Station Lift Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12833065117,
+   "lat": 28.6388567,
+   "lon": 77.20841,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Ramakrishna Ashram Marg Metro Station Gate Number 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12841492851,
+   "lat": 28.6585582,
+   "lon": 77.1277958,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "ESI-Basaidarapur Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12841492852,
+   "lat": 28.6575898,
+   "lon": 77.1271247,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "ESI-Basaidarapur Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12845381186,
+   "lat": 28.6473874,
+   "lon": 77.3154487,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Gate No.3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12845777716,
+   "lat": 28.6463319,
+   "lon": 77.3162725,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Gate No.1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12853642205,
+   "lat": 28.5512992,
+   "lon": 77.2514548,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Nehru Place Metro Station Lift Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12997324584,
+   "lat": 28.6496706,
+   "lon": 77.339685,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13028373421,
+   "lat": 28.5703826,
+   "lon": 77.3259879,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Noida Sector-18 Metro Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13028373422,
+   "lat": 28.5705631,
+   "lon": 77.3266184,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Noida Sector-18 Metro Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13051305262,
+   "lat": 28.5430683,
+   "lon": 77.2756786,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Harkesh Nagar Okhla Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13051305293,
+   "lat": 28.5427877,
+   "lon": 77.2745089,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Harkesh Nagar Okhla Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13051305399,
+   "lat": 28.5428125,
+   "lon": 77.275203,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Harkesh Nagar Okhla Metro Station Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13051305404,
+   "lat": 28.5428991,
+   "lon": 77.2746771,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Harkesh Nagar Okhla Metro Station Lift Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13051305447,
+   "lat": 28.5429149,
+   "lon": 77.2754505,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Harkesh Nagar Okhla Metro Station Lift Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13061496892,
+   "lat": 28.5455361,
+   "lon": 77.2971508,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "5",
+    "name": "Jasola Vihar Shaheen Bagh Metro Station Gate Number 5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13061496893,
+   "lat": 28.5465569,
+   "lon": 77.2964463,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Jasola Vihar Shaheen Bagh Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13061496894,
+   "lat": 28.5452551,
+   "lon": 77.2968431,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Jasola Vihar Shaheen Bagh Metro Station Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13061496895,
+   "lat": 28.5463358,
+   "lon": 77.2960495,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Jasola Vihar Shaheen Bagh Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13094304178,
+   "lat": 28.5432013,
+   "lon": 77.2753,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Harkesh Nagar Okhla Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13176526227,
+   "lat": 28.4716571,
+   "lon": 77.093632,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2B",
+    "name": "DLF Phase 1 Metro Station Lift Number 2B"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13176725720,
+   "lat": 28.4716939,
+   "lon": 77.094248,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1B",
+    "name": "DLF Phase 1 Metro Station Lift Number 1B"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13176725721,
+   "lat": 28.4711069,
+   "lon": 77.0936392,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2A",
+    "name": "DLF Phase 1 Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13176725722,
+   "lat": 28.471092,
+   "lon": 77.0942417,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "DLF Phase 1 Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13246127684,
+   "lat": 28.4810296,
+   "lon": 77.0946653,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13246127691,
+   "lat": 28.4805588,
+   "lon": 77.0940572,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13246127694,
+   "lat": 28.4810504,
+   "lon": 77.0941718,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13246708729,
+   "lat": 28.4574668,
+   "lon": 77.0965877,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2B"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13246708730,
+   "lat": 28.4575712,
+   "lon": 77.0972437,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2B"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13289640467,
+   "lat": 28.4968654,
+   "lon": 77.0887941,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "1: Cyber Hub Road"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13289717113,
+   "lat": 28.4457513,
+   "lon": 77.1002213,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2A",
+    "name": "2: South Point Mall"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13410744414,
+   "lat": 28.6956906,
+   "lon": 77.1523737,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Netaji Subhash Place"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13410744451,
+   "lat": 28.6926262,
+   "lon": 77.1532846,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Netaji Subhash Place"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13440112156,
+   "lat": 28.5900588,
+   "lon": 77.2573446,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Sarai Kale Khan Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13440112165,
+   "lat": 28.5891185,
+   "lon": 77.2573641,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Sarai Kale Khan Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13442697299,
+   "lat": 28.7699975,
+   "lon": 77.5108623,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13442697300,
+   "lat": 28.7709226,
+   "lon": 77.5106906,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13442973770,
+   "lat": 28.9048079,
+   "lon": 77.6321563,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13444902567,
+   "lat": 28.9472564,
+   "lon": 77.6739001,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13444902568,
+   "lat": 28.947646,
+   "lon": 77.6729748,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13447021572,
+   "lat": 28.4995004,
+   "lon": 77.4123914,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13450620779,
+   "lat": 28.5874142,
+   "lon": 77.3726391,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13450635801,
+   "lat": 28.5862908,
+   "lon": 77.3725607,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13450635812,
+   "lat": 28.5873577,
+   "lon": 77.37349,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13450635825,
+   "lat": 28.5853463,
+   "lon": 77.3760254,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13450635826,
+   "lat": 28.5858986,
+   "lon": 77.375841,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13466645349,
+   "lat": 28.6377697,
+   "lon": 77.1294288,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Mayapuri Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13478215354,
+   "lat": 28.6374924,
+   "lon": 77.1292899,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Mayapuri Metro Station Lift Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13478215355,
+   "lat": 28.6369056,
+   "lon": 77.1295028,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Mayapuri Metro Station Lift Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13504441563,
+   "lat": 29.0537875,
+   "lon": 77.7076192,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Meerut North Gate No. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13504507891,
+   "lat": 29.0408684,
+   "lon": 77.7076492,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Daurli Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13504729421,
+   "lat": 29.016466,
+   "lon": 77.7050866,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13504729422,
+   "lat": 29.0160356,
+   "lon": 77.7042672,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13505020843,
+   "lat": 28.9602145,
+   "lon": 77.6850967,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13505020844,
+   "lat": 28.9606366,
+   "lon": 77.6843674,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13584319075,
+   "lat": 28.6360533,
+   "lon": 77.0963162,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Tilak Nagar Metro Station Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13593592856,
+   "lat": 29.0727443,
+   "lon": 77.7096429,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Modipuram gate number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13608873627,
+   "lat": 28.7036238,
+   "lon": 77.1319252,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13608873628,
+   "lat": 28.7033185,
+   "lon": 77.1318347,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13626290454,
+   "lat": 28.6031626,
+   "lon": 77.2901539,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Mayur Vihar - 1 Metro Station Gate Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13626290455,
+   "lat": 28.6038004,
+   "lon": 77.2918901,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Mayur Vihar - 1 Metro Station Gate Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13626290457,
+   "lat": 28.6036816,
+   "lon": 77.291564,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4A",
+    "name": "Mayur Vihar - 1 Metro Station Lift Number 4A"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13626290458,
+   "lat": 28.6032444,
+   "lon": 77.2901796,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "6A",
+    "name": "Mayur Vihar - 1 Metro Station Lift Number 6A"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13626290459,
+   "lat": 28.6034045,
+   "lon": 77.2899163,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Mayur Vihar - 1 Metro Station Lift Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13626290461,
+   "lat": 28.603394,
+   "lon": 77.2898802,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Mayur Vihar - 1 Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13626310592,
+   "lat": 28.6048985,
+   "lon": 77.2891504,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Mayur Vihar - 1 Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13626372728,
+   "lat": 28.9981382,
+   "lon": 77.7049035,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13644854431,
+   "lat": 28.6177438,
+   "lon": 77.3733558,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Noida Sector 62 Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13644854452,
+   "lat": 28.616959,
+   "lon": 77.3740016,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Noida Sector 62 Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13644854457,
+   "lat": 28.6172593,
+   "lon": 77.3739864,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "4",
+    "name": "Noida Sector 62 Metro Station Lift Number 4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13644854467,
+   "lat": 28.6171383,
+   "lon": 77.3733377,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Noida Sector 62 Metro Station Lift Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13661161190,
+   "lat": 28.703041,
+   "lon": 77.1294921,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13744131922,
+   "lat": 28.5921029,
+   "lon": 77.161854,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Dhaula Kuan Metro Station Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13744131927,
+   "lat": 28.5918842,
+   "lon": 77.1619691,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Dhaula Kuan Metro Station Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13744131928,
+   "lat": 28.5920196,
+   "lon": 77.1623545,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "3",
+    "name": "Dhaula Kuan Metro Station Lift Number 3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13746020755,
+   "lat": 28.7238434,
+   "lon": 77.1419889,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13758273166,
+   "lat": 28.7135778,
+   "lon": 77.1394029,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13798168781,
+   "lat": 29.0534316,
+   "lon": 77.7081933,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Meerut North Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13798685065,
+   "lat": 28.9961028,
+   "lon": 77.7060803,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Begumpul gate no. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13798685066,
+   "lat": 28.9966733,
+   "lon": 77.7052864,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Begumpul gate no. 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13930506958,
+   "lat": 28.5747976,
+   "lon": 77.356557,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Noida City Centre"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14074234759,
+   "lat": 28.589029,
+   "lon": 77.2569638,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Gate No. 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14105787629,
+   "lat": 28.5562,
+   "lon": 77.0866301,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14226985147,
+   "lat": 28.5325038,
+   "lon": 77.3946439,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "NSEZ Gate 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14344937800,
+   "lat": 28.66988,
+   "lon": 77.1820276,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14344975821,
+   "lat": 28.6701488,
+   "lon": 77.1820436,
+   "tags": {
+    "railway": "subway_entrance",
+    "name": "Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14397972391,
+   "lat": 28.6427894,
+   "lon": 77.178513,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Rajendra Place Gate Number 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14398243519,
+   "lat": 28.6426616,
+   "lon": 77.1777721,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "1",
+    "name": "Rajendra Place Gate Number 1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14420015956,
+   "lat": 28.6938832,
+   "lon": 77.153707,
+   "tags": {
+    "railway": "subway_entrance",
+    "ref": "2",
+    "name": "Netaji Subhash Place Metro (Pink Line) Gate 2"
+   }
+  }
+ ]
+}

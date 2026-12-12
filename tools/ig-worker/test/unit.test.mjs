@@ -1,14 +1,14 @@
 // node --test test/unit.test.mjs   (no network: fetch and KV are stubbed)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveStation, nearestStation, stationName } from '../src/lib/stations.js';
+import { resolveStation, nearestStation, nearestGate, stationName } from '../src/lib/stations.js';
 import { parseMapsUrl, resolveMapsLink, extractMapsLinks, PLACES_FIELD_MASK, placesSearch } from '../src/lib/geo.js';
 import { locatePlace, mergeFollowUp, replyText, toObsidianNote, toAppPlace, toReelSheet, areaQueries } from '../src/lib/pipeline.js';
 import { normalizePlaces, normalizeSheet, cityOnly, PLACE_SCHEMA, MEDIA_SCHEMA } from '../src/lib/gemini.js';
 import { scrapeableUrl, mediaFiles, commentLines, scrapePost } from '../src/lib/apify.js';
 import { parseWebhook, pickMedia, permalink, shortcodeFromId, sendText, ensureSubscribed } from '../src/lib/instagram.js';
 import { senderAllowed, takePlacesQuota } from '../src/lib/store.js';
-import { CATEGORIES, hmacSha256Hex, truncateBytes } from '../src/lib/util.js';
+import { CATEGORIES, hmacSha256Hex, truncateBytes, offeredToken } from '../src/lib/util.js';
 
 const kv = () => { const m = new Map(); return { m, get: async (k, t) => (m.has(k) ? (t === 'json' ? JSON.parse(m.get(k)) : m.get(k)) : null), put: async (k, v) => { m.set(k, v); }, delete: async k => { m.delete(k); }, list: async ({ prefix }) => ({ keys: [...m.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })) }) }; };
 const place = o => ({ name: 'X', query: 'X, Delhi', category: 'food', tags: [], notes: '', station: null, gate: null, city: '', is_delhi_ncr: true, location_missing: false, source: '', ...o });
@@ -254,4 +254,25 @@ test('Gemini sheet and the Reel sheet file', () => {
   assert.match(s.markdown, /- \*\*0:33\*\* Sign: "Kabul Kitchen"/);
   assert.match(s.markdown, /## Top comments\n\n- \(creator\): near the gurudwara/);
   assert.match(toReelSheet({ summary: {}, kind: 'post' }).markdown, /could not be opened/);
+});
+
+test('exit gate: one read from the post wins, else the station exit nearest the pin', () => {
+  assert.equal(nearestGate('kailash-colony', 28.55544, 77.24209), '1');
+  assert.equal(nearestGate('moolchand', 28.5643, 77.2341), null);             // no numbered exits in OSM
+  const base = { name: 'Azimi Brew & Bites', category: 'food', tags: [], notes: '', source: '' };
+  const at = { station: 'kailash-colony', lat: 28.55544, lon: 77.24209, distanceM: 10 };
+  assert.equal(toAppPlace(base, at).gate, '1');
+  assert.equal(toAppPlace({ ...base, gate: '7' }, at).gate, '7');
+  assert.equal(toAppPlace(base, { station: 'kailash-colony' }).gate, undefined);  // station-only pin: no point to measure from
+  assert.equal(toAppPlace(base, { ...at, approx: 'Amar Colony' }).gate, '1');     // as approximate as the station, and tagged so
+});
+
+test('live line: the token is the second subprotocol after bn-live, nothing else', () => {
+  assert.equal(offeredToken('bn-live, abc123', 'bn-live'), 'abc123');
+  assert.equal(offeredToken('bn-live,abc123', 'bn-live'), 'abc123');
+  assert.equal(offeredToken('abc123', 'bn-live'), null);
+  assert.equal(offeredToken('bn-live', 'bn-live'), null);
+  assert.equal(offeredToken('other, abc123', 'bn-live'), null);
+  assert.equal(offeredToken('bn-live, abc, extra', 'bn-live'), null);
+  assert.equal(offeredToken(null, 'bn-live'), null);
 });

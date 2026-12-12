@@ -101,3 +101,6 @@ events. Every item still needs a check on a real Mac.
   at launch, that the pull from the Worker works from the `tauri://localhost`
   origin (the Worker answers CORS with `*`), that *Change…* accepts an iCloud
   Drive folder, and that coming back to the window (focus) triggers a check.
+  With *Receiving* on, the dot under Instagram inbox gets a ring and the status
+  says *Receiving*: WKWebView must open the `wss://…/live` WebSocket with the
+  `bn-live` subprotocol, and the line must come back after the Mac sleeps.

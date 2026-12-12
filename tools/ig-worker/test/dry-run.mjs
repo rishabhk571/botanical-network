@@ -60,12 +60,29 @@ async function post(body, signed = true) {
 }
 const auth = { Authorization: `Bearer ${SYNC}` };
 const dmCount = async () => (await (await fetch(`${M}/_log`)).json()).dms.length;
+// The app's live line (Receiving): resolves to the open socket, or to null when the upgrade is refused.
+const LIVE = `${W.replace(/^http/, 'ws')}/live`;
+const openLive = protocols => new Promise(resolve => {
+  const ws = new WebSocket(LIVE, protocols);
+  ws.onopen = () => resolve(ws);
+  ws.onerror = () => resolve(null);
+});
+const live = [];
 
 try {
   await until(async () => (await fetch(`${W}/`)).ok, 120000, 'wrangler dev');
   console.log('wrangler dev is up\n');
 
   // --- protocol checks
+  check('/live refused with a wrong token', (await openLive(['bn-live', 'nope'])) === null);
+  check('/live refused without the bn-live subprotocol', (await openLive([SYNC])) === null);
+  check('/live answers 426 to a plain GET', (await fetch(LIVE.replace(/^ws/, 'http'))).status === 426);
+  const ws = await openLive(['bn-live', SYNC]);
+  check('/live opens with the sync token as the second subprotocol', ws && ws.protocol === 'bn-live', ws?.protocol);
+  if (ws) ws.onmessage = e => live.push(String(e.data));
+  ws?.send('ping');
+  await until(() => live.includes('pong'), 5000, 'pong');
+  check('"ping" is answered "pong" (auto-response, the hub stays asleep)', live.includes('pong'));
   check('webhook verify: right token echoes the challenge', (await (await fetch(`${W}/webhook?hub.mode=subscribe&hub.verify_token=test-verify&hub.challenge=4242`)).text()) === '4242');
   check('webhook verify: wrong token is refused', (await fetch(`${W}/webhook?hub.mode=subscribe&hub.verify_token=nope&hub.challenge=1`)).status === 403);
   check('unsigned webhook is refused', (await post(dm(OWNER, { text: 'hi' }), false)).status === 401);
@@ -114,7 +131,7 @@ try {
 
   check('every reply went to the owner, from the inbox account, with the bearer token', L.dms.every(d => d.to === OWNER && d.account === ME && d.auth));
   check('stranger, echo and duplicate delivery made no extra runs', L.dms.length === 8 && L.media.filter(x => x === 'food').length === 1, `${L.dms.length} replies, food media fetched ${L.media.filter(x => x === 'food').length}x`);
-  check('reply 1 reads "Added Kasa Foods at Nehru Enclave under food"', L.dms[0].text === 'Added Kasa Foods at Nehru Enclave under food', L.dms[0].text);
+  check('reply 1 reads "Added Kasa Foods at Nehru Enclave (gate 4) under food" (nearest exit to the pin)', L.dms[0].text === 'Added Kasa Foods at Nehru Enclave (gate 4) under food', L.dms[0].text);
   check('station-only Reel: pinned at Hauz Khas, gate 3', L.dms.some(d => d.text === 'Added Kunzum Travel Cafe at Hauz Khas (gate 3) under food'));
   check('comment-for-location Reel: asks for the place', L.dms.some(d => /Where is "Hidden rooftop cafe"\?/.test(d.text)));
   check('travel Reel: saved to travel notes', L.dms.some(d => /Saved Baba Au Rhum \(Goa\) to your travel notes/.test(d.text)));
@@ -126,7 +143,7 @@ try {
   check('Gemini got the video, the location tag, the creator\'s comment and the sheet request', ga?.hasFile && ga.tag === 'Amar Colony' && ga.comments && ga.sheetAsked, JSON.stringify(ga));
   check('unnamed stall: pinned to the tagged area, marked approximate, not asked about', /^Added Afghani food stall near Gurudwara at .+ \(approximate: Amar Colony\) under food$/.test(L.dms[6].text), L.dms[6].text);
   check('area pin used Nominatim with the area, after the landmark search', L.nominatim.includes('Gurudwara, Amar Colony, Delhi') && L.nominatim.includes('Amar Colony, South Delhi'), JSON.stringify(L.nominatim.filter(q => /Amar/.test(q))));
-  check('link-only DM: read through Apify and added', L.dms[7].text === 'Added Big Chill Cafe at Khan Market under food', L.dms[7].text);
+  check('link-only DM: read through Apify and added', L.dms[7].text === 'Added Big Chill Cafe at Khan Market (gate 4) under food', L.dms[7].text);
 
   const ups = L.uploads.filter(u => u.received != null);
   check('media streamed to the Files API with a Content-Length (not chunked)', ups.length === 6 && ups.every(u => u.contentLength === '4096' && !u.chunked && u.received === 4096 && u.command === 'upload, finalize'), JSON.stringify(ups.map(u => [u.sc, u.contentLength, u.chunked])));
@@ -146,6 +163,11 @@ try {
   console.log(`\nqueue: ${places.length} places, ${notes.length} notes, ${sheets.length} sheets (copy in ${join(tmpdir(), 'bn-ig-dry-queue.json')})`);
   const by = name => places.find(x => x.name === name);
   check('queue format is botanical-network/1', q.format === 'botanical-network/1');
+  const nudges = live.filter(m => m !== 'pong').map(m => JSON.parse(m));
+  const announced = nudges.flatMap(m => m.ids || []);
+  check('live line: one "queue" nudge per DM that queued something, carrying its ids', nudges.length === 8 && nudges.every(m => m.type === 'queue' && m.ids.length > 0), `${nudges.length} nudges`);
+  check('live line: every announced id is in the queue, and every queued item was announced', announced.every(id => q.items.some(i => i.id === id)) && q.items.every(i => announced.includes(i.id)), `${announced.length} announced, ${q.items.length} queued`);
+  ws?.close(1000, 'done');
   const kasa = by('Kasa Foods');
   check('Kasa Foods: coordinates, nearest station, distance, category, notes', kasa?.station === 'nehru-enclave' && kasa.lat === 28.5457 && kasa.distanceM > 0 && kasa.category === 'food' && /momos/.test(kasa.notes) && kasa.geocoded === 'Kalkaji, New Delhi', JSON.stringify(kasa));
   check('Kunzum: station-only pin with gate, no coordinates', by('Kunzum Travel Cafe')?.station === 'hauz-khas' && by('Kunzum Travel Cafe').gate === '3' && by('Kunzum Travel Cafe').lat === undefined);

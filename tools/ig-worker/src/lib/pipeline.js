@@ -1,6 +1,6 @@
 // Turning Gemini's place list into app places, Obsidian notes or drafts awaiting a location.
 import { DELHI, NCR_LIMIT_KM, haversineKm, clean, slug } from './util.js';
-import { resolveStation, nearestStation, stationById, stationName } from './stations.js';
+import { resolveStation, nearestStation, nearestGate, stationById, stationName } from './stations.js';
 import { placesSearch, nominatim } from './geo.js';
 import { cityOnly } from './gemini.js';
 
@@ -75,7 +75,9 @@ export async function locatePlace(env, p, deps = { placesSearch, nominatim }) {
 // The app's import format (see validatePlace in src/app.js). The app derives the id from the name.
 export function toAppPlace(p, loc) {
   const place = { name: p.name, station: loc.station };
-  if (p.gate) place.gate = p.gate;
+  // A gate shown or said in the post wins; otherwise the station's exit nearest the pin.
+  const gate = p.gate || (Number.isFinite(loc.lat) ? nearestGate(loc.station, loc.lat, loc.lon) : null);
+  if (gate) place.gate = gate;
   if (Number.isFinite(loc.lat)) { place.lat = +loc.lat.toFixed(6); place.lon = +loc.lon.toFixed(6); }
   if (loc.distanceM != null) place.distanceM = loc.distanceM;
   place.category = p.category;

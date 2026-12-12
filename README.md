@@ -117,7 +117,12 @@ scanned for one type at a time. Format:
 
 `station` (id or name) and `distanceM` are optional; the app computes them from
 `lat`/`lon`. Add `"gate": "2"` for the exit gate you prefer at that station; it
-shows in the tooltip, the place card and the list. Everyday station names such
+shows in the tooltip, the place card and the list. A place with coordinates and
+no gate gets the station's exit nearest to it, and the report says so. Exit
+numbers come from OpenStreetMap, which has them for about half the stations
+(146 of 275 metro stations; not, for example, Moolchand or Janakpuri East);
+elsewhere the gate stays blank. Saved places with coordinates and no gate were
+filled in the same way once, when this was added. Everyday station names such
 as "RK Ashram Marg", "INA" or "Qutub Minar" are understood. A CSV with columns
 `name,station,gate,lat,lon,notes,source,tags` works too.
 Every import ends with a report, a checklist of the file in three groups:
@@ -157,8 +162,9 @@ its places arrive in the app by themselves. A free Cloudflare Worker
 receives the DM, has Gemini watch and listen to the Reel (Hinglish and English
 audio, on-screen text, signboards, metro station and gate signs, the caption,
 the post's location tag and its top comments), finds each place with Google
-Places (Nominatim as a fallback), pins it to the nearest station, and replies in
-the chat: *Added Kasa Foods at Nehru Enclave under food*. Instagram passes a
+Places (Nominatim as a fallback), pins it to the nearest station and its nearest
+exit gate (or the gate the Reel shows), and replies in the chat: *Added Kasa
+Foods at Nehru Enclave (gate 4) under food*. Instagram passes a
 shared Reel on as its link and caption only, so the Worker fetches the video
 itself through Apify's Instagram scraper (optional, about $0.003 a post on your
 Apify account; without it only the caption is read). You can also DM just a
@@ -178,7 +184,15 @@ post's link.
 - **Outside Delhi-NCR** (more than 150 km from Connaught Place): saved as a
   Markdown travel note for Obsidian instead of a place.
 - **In the app**: Settings > *Instagram inbox* takes the Worker address and the
-  sync token. On launch, when the window gets focus and every 10 minutes, the
+  sync token. With *Receiving* on (the default), the app keeps a live line open
+  to the Worker, which tells it the moment a DM has been read, so a place shows
+  up around the time the reply DM arrives instead of at the next check. The
+  app also checks on launch, when the window gets focus, when the line
+  reconnects (after sleep or a Wi-Fi change) and every 30 minutes as a
+  backstop; every 10 minutes while the line is down. With *Receiving* off there is no line and no timer: the app checks
+  only on launch and when you click *Check now*. Either way nothing is lost:
+  the Worker keeps what you send for 180 days, so a week away from the
+  computer just means it all arrives at the next launch. Each check, the
   app collects what the Worker has ready, writes it as a file into the inbox
   folder (next to your places file, `%APPDATA%\com.botanicalnetwork.app\inbox`
   on Windows), then imports every file there it has not seen through the usual

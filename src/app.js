@@ -226,6 +226,16 @@ function nearestStation(lat, lon) {
   }
   return best ? { station: best.id, distanceM: Math.round(bd * 1000) } : null;
 }
+// The station's numbered exit closest to a point; null when the network data has no gates for it
+// (they come from OpenStreetMap, which numbers about half the stations' exits).
+function nearestGate(stationId, lat, lon) {
+  let best = null, bd = Infinity;
+  for (const [ref, glat, glon] of stationById.get(stationId)?.gates || []) {
+    const d = haversineKm({ lat, lon }, { lat: glat, lon: glon });
+    if (d < bd) { bd = d; best = ref; }
+  }
+  return best;
+}
 
 // ---------------------------------------------------------------- state
 const state = {
@@ -233,7 +243,7 @@ const state = {
   route: { from: null, to: null, stops: [], pick: 'fast' },
   journeys: [],                    // saved commutes: {id, name, from, to, stops, pick}
   settings: { lite: false, hints: false, regional: false, labels: 'auto', mapStyle: LAYOUT ? 'schematic' : 'geo', cat: 'all',
-    igUrl: '', igToken: '', inboxDir: '', notesDir: '', inboxSeen: [] },   // Instagram inbox (see the section of that name)
+    igUrl: '', igToken: '', igLive: true, inboxDir: '', notesDir: '', inboxSeen: [] },   // Instagram inbox (see the section of that name)
 };
 let routeOptions = [];             // ranked alternatives for the current from/to
 let routeResult = null;            // the selected option: { steps, minutes, km, changes, stations:Set, segments }
@@ -255,13 +265,18 @@ async function loadState() {
     const s = JSON.parse(json);
     state.places = s.places || {};
     for (const p of Object.values(state.places)) if (!CAT_LABEL[p.category]) p.category = inferCategory(p);
+    if ((s.settings || {}).gatev !== 1) {  // one-off when exit gates joined the network data: fill empty gates of places with coordinates
+      let filled = 0;
+      for (const p of Object.values(state.places)) if (!p.gate && p.lat != null && stationById.has(p.station)) { const g = nearestGate(p.station, p.lat, p.lon); if (g) { p.gate = g; filled++; } }
+      if (filled) persist();             // keep the filled gates even if nothing else changes this session
+    }
     if ((s.settings || {}).catv !== 2) {   // one-off when Culture and Activities were added: lift places parked in the generic buckets
       for (const p of Object.values(state.places)) if (p.category === 'other' || p.category === 'sights') { const c = inferCategory(p); if (c === 'culture' || c === 'activity') p.category = c; }
     }
     // Each launch starts with an empty journey; saved journeys are the way to recall one.
     state.route = { from: null, to: null, stops: [], pick: 'fast' };
     state.journeys = (s.journeys || []).filter(j => j && stationById.has(j.from) && stationById.has(j.to));
-    state.settings = Object.assign(state.settings, s.settings || {}, { catv: 2 });
+    state.settings = Object.assign(state.settings, s.settings || {}, { catv: 2, gatev: 1 });
   } catch (e) { console.warn('bad state', e); }
 }
 
@@ -1247,6 +1262,10 @@ function validatePlace(raw) {
   const out = { id: (raw.id || slug(name)).toString(), name, station, notes: (raw.notes ?? raw.note ?? raw.description ?? '').toString().trim(), source: (raw.source ?? raw.url ?? raw.link ?? '').toString().trim(), tags: tags.map(String),
     gate: (raw.gate ?? raw.exit ?? raw.exit_gate ?? '').toString().replace(/^gate\s*(number|no\.?)?\s*/i, '').trim() };
   if (lat != null) { out.lat = lat; out.lon = lon; }
+  if (!out.gate && lat != null) {
+    const g = nearestGate(station, lat, lon);
+    if (g) { out.gate = g; w.push(`no exit gate given; used Gate ${g}, the exit of ${stationById.get(station).name} nearest its coordinates`); }
+  }
   if (distanceM != null) out.distanceM = Math.round(distanceM);
   const catRaw = String(raw.category ?? raw.type ?? raw.kind ?? '').toLowerCase().trim();
   if (catRaw) {
@@ -1422,7 +1441,12 @@ document.addEventListener('drop', e => {
 // reels/ subfolder, which the importer never reads. Browser mode has no folders: it imports the
 // pull directly and leaves the notes and sheets on the Worker.
 const IG_GAP_MS = 60e3;
-let igBusy = false, igLast = 0, igLastResult = null;
+let igBusy = false, igLast = 0, igLastResult = null, igAgain = false;
+// Ids the live line announced and the last pull didn't list yet: KV's listing can lag a write made
+// elsewhere by up to a minute, so the app looks again after 15 s, 45 s and 90 s, then lets them go.
+const IG_RETRY_MS = [15e3, 45e3, 90e3];
+const igExpect = new Set();
+let igExpectTry = 0, igRetryT = 0;
 const igBase = () => String(state.settings.igUrl || '').trim().replace(/\/+$/, '');
 const joinPath = (dir, name) => dir.replace(/[\\/]+$/, '') + (dir.includes('\\') ? '\\' : '/') + name;
 function mergeReport(into, r) {
@@ -1436,6 +1460,7 @@ async function pullInstagram(t) {
   const res = await fetch(base + '/queue', { headers, cache: 'no-store' });
   if (!res.ok) throw new Error(res.status === 401 ? 'the sync token was refused' : `the Worker answered ${res.status}`);
   const items = ((await res.json()).items || []).filter(i => i && i.id);
+  for (const i of items) igExpect.delete(i.id);
   const places = items.filter(i => i.kind === 'place' && i.place), notes = items.filter(i => i.kind === 'note' && i.note && i.note.filename);
   const sheets = items.filter(i => i.kind === 'sheet' && i.sheet && i.sheet.filename);
   const saved = [];
@@ -1483,7 +1508,8 @@ async function importInbox(t) {
   if (seen.size !== before || kept.length !== (s.inboxSeen || []).length) { s.inboxSeen = kept; persist(); }
 }
 async function checkInbox(force = false) {
-  if (igBusy || (!force && Date.now() - igLast < IG_GAP_MS)) return;
+  if (igBusy) { if (force) igAgain = true; return; }   // a nudge during a pull: pull again once it ends
+  if (!force && Date.now() - igLast < IG_GAP_MS) return;
   if (!TAURI && !igBase()) return;
   igBusy = true; igLast = Date.now();
   const t = { report: newReport('Instagram'), notes: 0, notesWaiting: 0, sheets: 0, error: null, dir: null };
@@ -1492,6 +1518,12 @@ async function checkInbox(force = false) {
     if (TAURI) await importInbox(t);
   } catch (e) { t.error = t.error || `Inbox folder: ${e}`; console.warn('inbox check failed', e); }
   finally { igBusy = false; }
+  clearTimeout(igRetryT);
+  if (igAgain) { igAgain = false; setTimeout(() => checkInbox(true), 0); }
+  else if (igExpect.size) {
+    if (igExpectTry < IG_RETRY_MS.length) igRetryT = setTimeout(() => checkInbox(true), IG_RETRY_MS[igExpectTry++]);
+    else igExpect.clear();   // another computer took them, or they expired
+  }
   t.when = new Date();
   igLastResult = t;
   renderIgStatus();
@@ -1505,10 +1537,12 @@ async function checkInbox(force = false) {
 }
 function renderIgStatus() {
   const s = state.settings, t = igLastResult, dot = $('#igDot'), line = $('#igStatus');
-  const connected = !!(igBase() && s.igToken);
-  dot.className = 'ig-dot' + (t && t.error ? ' err' : connected ? ' on' : '');
+  const connected = !!(igBase() && s.igToken), receiving = liveState === 'on';
+  dot.className = 'ig-dot' + (t && t.error ? ' err' : connected ? ' on' : '') + (receiving ? ' live' : '');
   if (t && t.error) { line.textContent = t.error; return; }
-  const parts = [connected ? 'Connected' : (TAURI ? 'Worker not set: reading the inbox folder only' : 'Not connected')];
+  const parts = [!connected ? (TAURI ? 'Worker not set: reading the inbox folder only' : 'Not connected')
+    : s.igLive === false ? 'Receiving off: checks at launch and on Check now'
+    : receiving ? 'Receiving' : liveState === 'connecting' ? 'Connecting…' : 'Live line down: checking every 10 minutes'];
   if (t) parts.push(`checked ${fmtTime(t.when.getHours() * 60 + t.when.getMinutes())}`);
   if (t && t.report.imported.length) parts.push(`${t.report.imported.length} added`);
   if (t && t.notesWaiting) parts.push(`${t.notesWaiting} travel note${t.notesWaiting === 1 ? '' : 's'} waiting${TAURI ? ' for an Obsidian folder' : ' for the desktop app'}`);
@@ -1517,13 +1551,14 @@ function renderIgStatus() {
 function renderIgSettings() {
   const s = state.settings;
   $('#igUrl').value = s.igUrl || ''; $('#igToken').value = s.igToken || '';
+  $('#igLive').checked = s.igLive !== false;
   $$('#igInbox .desktop-only').forEach(x => { x.hidden = !TAURI; });
   $('#inboxDirText').textContent = s.inboxDir || 'next to your places file';
   $('#inboxDirReset').hidden = !s.inboxDir;
   $('#notesDirText').textContent = s.notesDir || 'not set: travel notes wait on the Worker';
   renderIgStatus();
 }
-const igField = key => e => { state.settings[key] = e.target.value.trim(); persist(); renderIgStatus(); checkInbox(true); };
+const igField = key => e => { state.settings[key] = e.target.value.trim(); persist(); liveRestart(); renderIgStatus(); checkInbox(true); };
 $('#igUrl').addEventListener('change', igField('igUrl'));
 $('#igToken').addEventListener('change', igField('igToken'));
 async function pickFolder(key, title) {
@@ -1535,10 +1570,69 @@ async function pickFolder(key, title) {
 $('#inboxDirBtn').onclick = () => pickFolder('inboxDir', 'Instagram inbox folder (pick a synced folder to share it between computers)');
 $('#notesDirBtn').onclick = () => pickFolder('notesDir', 'Obsidian folder for travel notes');
 $('#inboxDirReset').onclick = () => { state.settings.inboxDir = ''; persist(); renderIgSettings(); checkInbox(true); };
-$('#igCheck').onclick = () => checkInbox(true);
-window.addEventListener('focus', () => checkInbox());
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkInbox(); });
-setInterval(() => { if (!document.hidden) checkInbox(); }, 10 * 60e3);
+$('#igCheck').onclick = () => { liveTry = 0; liveConnect(); checkInbox(true); };
+$('#igLive').addEventListener('change', e => {
+  state.settings.igLive = e.target.checked; persist(); liveRestart(); renderIgStatus();
+  if (e.target.checked) checkInbox(true);
+});
+
+// ---- live line (Receiving). With Receiving on, the app holds a WebSocket to the Worker's /live; the
+// Worker nudges it the moment a DM queues something and the app pulls at once. The queue stays the only
+// store: on every (re)connect the app pulls what it missed while asleep or offline, and while the line is
+// up a slow 30-minute pull backs it up. The browser can't send an Authorization header on a WebSocket, so
+// the token rides as the second subprotocol. "ping" every 30 s keeps the line open; the Worker answers
+// "pong" without waking. A ping still unanswered at the next one means the line is dead (sleep, Wi-Fi).
+// Receiving off: no line, no timer, no focus checks; the inbox is read at launch and on Check now.
+const LIVE_PING_MS = 30e3, LIVE_MAX_WAIT_MS = 5 * 60e3;
+let live = null, liveState = 'off', liveTry = 0, liveT = 0, liveWaiting = false;
+const liveWanted = () => state.settings.igLive !== false && !!igBase() && !!String(state.settings.igToken || '').trim();
+function liveConnect() {
+  clearTimeout(liveT);
+  if (live || !liveWanted()) { if (!live) liveState = 'off'; return; }
+  let ws;
+  try { ws = new WebSocket(igBase().replace(/^http/i, 'ws') + '/live', ['bn-live', String(state.settings.igToken).trim()]); }
+  catch (e) { console.warn('live line', e); liveState = 'down'; liveLater(); return; }
+  live = ws; liveState = 'connecting'; liveWaiting = false; renderIgStatus();
+  ws.onopen = () => { if (live !== ws) return; liveState = 'on'; renderIgStatus(); checkInbox(); };   // unforced: a flapping line keeps the 60 s gap
+  ws.onmessage = e => {
+    if (live !== ws) return;
+    if (e.data === 'pong') { liveWaiting = false; liveTry = 0; return; }
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (m && m.type === 'queue') {
+      for (const id of m.ids || []) igExpect.add(id);
+      igExpectTry = 0; checkInbox(true);
+    }
+  };
+  ws.onclose = () => { if (live === ws) liveDrop(); };   // also follows onerror, including a refused token
+}
+function liveDrop() {
+  const ws = live; live = null; liveWaiting = false;
+  if (ws) { ws.onclose = null; try { ws.close(); } catch { /* already closed */ } }
+  liveState = liveWanted() ? 'down' : 'off'; renderIgStatus();
+  if (liveWanted()) liveLater();
+}
+// 2 s, 4 s, 8 s ... up to 5 minutes; reset by the first pong, by Check now and by going back online.
+function liveLater() { clearTimeout(liveT); liveT = setTimeout(liveConnect, Math.min(2e3 * 2 ** liveTry++, LIVE_MAX_WAIT_MS)); }
+function liveRestart() { liveTry = 0; if (live) liveDrop(); liveConnect(); }
+setInterval(() => {
+  if (!live || live.readyState !== 1) return;
+  if (liveWaiting) { liveDrop(); return; }
+  liveWaiting = true;
+  try { live.send('ping'); } catch { liveDrop(); }
+}, LIVE_PING_MS);
+window.addEventListener('online', () => { liveTry = 0; if (!live) liveConnect(); });
+function igWake() {
+  if (state.settings.igLive === false) return;
+  if (!live) liveConnect();
+  checkInbox();
+}
+window.addEventListener('focus', igWake);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) igWake(); });
+setInterval(() => {
+  if (document.hidden || state.settings.igLive === false) return;
+  const every = liveState === 'on' ? 30 * 60e3 : 10 * 60e3;
+  if (Date.now() - igLast >= every - 30e3) checkInbox();
+}, 60e3);
 
 // ---------------------------------------------------------------- toast, settings, sidebar, keys
 let toastT;
@@ -1593,7 +1687,8 @@ document.addEventListener('keydown', e => {
   else $('#storageHint').textContent = 'Browser mode: places are stored in this browser only.';
   renderIgSettings();
   checkInbox(true);
-  if (!TAURI || TAURI.__test) window.__bn = { view, baked, zoomAnim, zoomStep, shortest, summarise, planSteps, adj, stationById, lineById, state, NET, validatePlace, inferCategory, nearestStation, haversineKm, resolveStation, importText, checkInbox, get routeOptions() { return routeOptions; }, get moving() { return moving; } };   // browser-mode testing hook
+  liveConnect();
+  if (!TAURI || TAURI.__test) window.__bn = { view, baked, zoomAnim, zoomStep, shortest, summarise, planSteps, adj, stationById, lineById, state, NET, validatePlace, inferCategory, nearestStation, nearestGate, haversineKm, resolveStation, importText, checkInbox, get routeOptions() { return routeOptions; }, get moving() { return moving; } };   // browser-mode testing hook
 })();
 
 })();

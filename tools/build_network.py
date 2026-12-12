@@ -4,11 +4,15 @@ Source data (fetched from the Overpass API, Sept 2026):
   ref/osm_routes.json     - type=route relations for Delhi Metro / Noida Metro / Rapid Metro
   ref/osm_stopnodes.json  - every stop_position node referenced by those relations
   ref/extra_lines.json    - hand-maintained lines that OSM has no relation for (Namo Bharat)
+  ref/osm_entrances.json  - railway=subway_entrance / train_station_entrance nodes in Delhi-NCR
+                            (Overpass, Dec 2026; only railway, ref and name kept): the numbered
+                            exit gates, attached to their stations as `gates`
 
 The operational network was cross-checked against DMRC's official
 "Metro Network in Delhi-NCR" map (as on August 2026).
 """
 import json
+import math
 import os
 import re
 import sys
@@ -156,6 +160,45 @@ for st in stations.values():
     st["lat"] = round(sum(p[0] for p in pts) / len(pts), 6)
     st["lon"] = round(sum(p[1] for p in pts) / len(pts), 6)
 
+# Numbered exit gates (OSM subway entrances with a ref). An entrance named after its station
+# ("Civil Lines Metro Gate No. 1") goes to that station when it is within 1.5 km; otherwise to the
+# nearest station within 600 m. Disagreements between the two are printed for a check.
+def dist_m(a_lat, a_lon, b_lat, b_lon):
+    x = math.radians(b_lon - a_lon) * math.cos(math.radians((a_lat + b_lat) / 2))
+    y = math.radians(b_lat - a_lat)
+    return 6371000 * math.hypot(x, y)
+
+
+GATE_NAME = re.compile(r"\s*(?:metro(?:\s+station)?\s*)?(?:gate|exit)\b.*$|\s*metro(?:\s+station)?\b.*$|\s*\(.*\)\s*$", re.I)
+gate_skipped = 0
+entrances_path = os.path.join(REF, "osm_entrances.json")
+if os.path.exists(entrances_path):
+    for e in load("osm_entrances.json"):
+        ref = str(e["tags"].get("ref", "")).strip()
+        if not re.fullmatch(r"\d{1,2}[A-Za-z]?", ref):
+            continue
+        near = min(stations.values(), key=lambda st: dist_m(e["lat"], e["lon"], st["lat"], st["lon"]))
+        near_d = dist_m(e["lat"], e["lon"], near["lat"], near["lon"])
+        named = None
+        label = norm_name(GATE_NAME.sub("", e["tags"].get("name:en") or e["tags"].get("name") or "").strip())
+        if label:
+            st = stations.get(slug(label))
+            if st and dist_m(e["lat"], e["lon"], st["lat"], st["lon"]) <= 1500:
+                named = st
+        target = named or (near if near_d <= 600 else None)
+        if not target:
+            gate_skipped += 1
+            continue
+        if named and named is not near:
+            print(f"  gate {ref} '{e['tags'].get('name')}': named {named['id']}, nearest {near['id']} ({round(near_d)} m)")
+        gates = target.setdefault("gates", [])
+        lat, lon = round(e["lat"], 5), round(e["lon"], 5)
+        if not any(g[0] == ref and dist_m(lat, lon, g[1], g[2]) < 30 for g in gates):
+            gates.append([ref, lat, lon])
+    for st in stations.values():
+        if "gates" in st:
+            st["gates"].sort(key=lambda g: (int(re.match(r"\d+", g[0]).group()), g[0]))
+
 # Walkway / footbridge interchanges between differently named stations
 LINKS = [
     ("durgabai-deshmukh-south-campus", "dhaula-kuan", "walkway", 8),
@@ -213,4 +256,6 @@ print(f"lines: {len(lines_out)}")
 for line in lines_out:
     print(f"  {line['id']:<14} {len(line['stations']):>3} stations  {line['stations'][0]} -> {line['stations'][-1]}")
 print(f"stations: {len(stations)}  interchanges (across colour families): {len(interchanges)}")
+print(f"exit gates: {sum(len(s.get('gates', [])) for s in stations.values())} on {sum(1 for s in stations.values() if 'gates' in s)} stations"
+      f" ({gate_skipped} entrances further than 600 m from any station skipped)")
 print("interchanges:", ", ".join(interchanges))

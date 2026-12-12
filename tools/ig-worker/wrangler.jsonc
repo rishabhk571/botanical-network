@@ -13,6 +13,10 @@
   // One run per DM; video analysis can take minutes, far past a request's waitUntil budget.
   "workflows": [{ "name": "botanical-ig-places", "binding": "PLACE_FLOW", "class_name": "PlaceWorkflow" }],
 
+  // The live line to open apps (src/live.js). SQLite-backed, as the free plan requires.
+  "durable_objects": { "bindings": [{ "name": "LIVE_HUB", "class_name": "LiveHub" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveHub"] }],
+
   // Mondays 03:17 UTC: re-check the inbox account's `messages` webhook subscription.
   "triggers": { "crons": ["17 3 * * 1"] },
 
