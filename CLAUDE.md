@@ -85,7 +85,7 @@ Keep new code on these paths, and tick items off in the checklist as they are ve
 
 ## Releases
 
-The version string appears in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`, and in the text of both `platforms/*/READ ME FIRST.txt` files.
+The version string appears in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`, in `tools/instagram/package.json`, and in the text of all three `platforms/*/READ ME FIRST.txt` files.
 
 `dist/` is gitignored output; never edit it. `npm run package` (and `package:web`) rebuilds `dist/<target>/` from scratch using:
 - the build artifacts in `src-tauri/target/`; for `web`, `src/` copied as `app/`

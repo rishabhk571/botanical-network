@@ -164,8 +164,9 @@ opened in the `tools/instagram` folder.
 8. **Switch it on.** Run
    `curl.exe -H "Authorization: Bearer YOUR-SYNC-TOKEN" https://YOUR-WORKER/health`
    (on a Mac, `curl` without `.exe`). This subscribes the inbox account to your
-   app, which step 7 alone does not do. Each line of the answer should say
-   `true`, and *instagram* should show your inbox account as subscribed.
+   app, which step 7 alone does not do. In the answer, nothing should say `false`
+   except the optional `GOOGLE_PLACES_API_KEY` and `APIFY_TOKEN`, and under
+   *instagram* your inbox account should show `"subscribed": true`.
 
 9. **Let yourself send.** While the Meta app is in development mode, only
    accounts added to the app can message the inbox. Add your own account as an
